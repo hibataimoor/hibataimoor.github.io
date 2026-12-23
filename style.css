@@ -228,6 +228,20 @@ footer { text-align: center; color: var(--muted); padding: 2rem 1rem 3rem; font-
   box-shadow: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
 }
 
+/* ---------- Casual Mode Hand-Drawn Hook ---------- */
+:root[data-vibe="casual"] h1,
+:root[data-vibe="casual"] h2,
+:root[data-vibe="casual"] h3 {
+  font-family: "Caveat", "Space Grotesk", cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+:root[data-vibe="casual"] .card,
+:root[data-vibe="casual"] .well,
+:root[data-vibe="casual"] .btn {
+  border-radius: 255px 18px 225px 20px / 18px 225px 20px 255px;
+  border: 1.5px dashed rgb(34 184 207 / 0.35);
+}
+
 /* ---------- Ominous First-Visit Prompt ---------- */
 #vibeModal {
   max-width: 30rem;
