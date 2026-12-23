@@ -1,128 +1,151 @@
 // EDIT ME. Anything in [BRACKETS] is a placeholder. Only add numbers you can prove.
 const COPY = {
   serious: {
-    pill: "Currently building: Slabsitter pilots",
-    lead: "I build robots that look after people at home, and I'm taking them from science fair to real customers.",
-    sub: "Class of 2028, Irving, Texas. Computer engineering and robotics.",
-    tlH: "Five years of robots",
-    tlSub: "The same question each time: who needs help at home?",
+    pill: "In progress: Slabsitter & unnamed autonomous robot",
+    lead: "I build robots to explore problems, test ideas in hardware, and learn through the process of building.",
+    sub: "Class of 2028, Irving, Texas. Mechanical, computer engineering, and robotics.",
+    tlH: "Builds and experiments",
+    tlSub: "Following questions in hardware, software, and design.",
     projectsH: "Projects",
-    usersH: "Real users",
+    usersH: "Field & real-world testing",
     brokeH: "Things that broke",
     wordsH: "Words and languages",
-    peopleH: "People I work with",
-    about: "I started building robots for people who need help at home, and I keep going because each one teaches me what the next one should do better.",
+    peopleH: "People I build with",
+    about: "I build robots to figure out how systems behave in the real world—wiring sensors, testing control logic, seeing where designs fail, and iterating. Outside of engineering, I write, work across languages, and participate in clubs and community activities.",
   },
   casual: {
-    pill: "Currently breaking & fixing: Slabsitter",
-    lead: "I build robots that look after people at home—mostly because I kept wondering what happens if I wire enough stuff together and refuse to quit.",
-    sub: "Irving, TX · Class of 2028 · Robots, North Texas clay soil, and way too much CAD.",
+    pill: "Tinkering on: Slabsitter & an unnamed autonomous robot",
+    lead: "I build robots mostly because I enjoy the process—asking weird questions, wiring things up, and seeing what actually works in the real world.",
+    sub: "Irving, TX · Class of 2028 · Process over trophies.",
     tlH: "Five years of building things",
-    tlSub: "Same obsession every year: who needs help at home?",
+    tlSub: "Less about winning, more about figuring things out.",
     projectsH: "Stuff I've built",
-    usersH: "People actually using this",
-    brokeH: "Stuff that broke (mostly on purpose)",
+    usersH: "Real-world tests",
+    brokeH: "Things that broke",
     wordsH: "Off the workbench",
     peopleH: "People I build with",
-    about: "I started building robots in 7th grade and somehow never stopped. When I'm not fighting ROS or a 3D printer, I'm writing novels (published one in 2024), messing with languages, or running school announcements and Toastmasters.",
+    about: "I don't really build to win—I build because I get curious about a problem and want to experience the whole messy process of solving it. Most of my projects start with a sketch, hit a few setbacks, and turn into something I didn't expect. Outside of hardware, I write (published a novel in 2024), speak/study four languages plus understand Punjabi, and spend time with Toastmasters and school announcements—always trying to get the job done.",
   }
 };
 
 const PROJECTS = [
   {
-    year: "7th grade", title: "CopBot", tag: "School security robot",
-    blurb: "A Raspberry Pi robot that spots intruders and weapons and streams video to responders.",
-    blurbCasual: "My first real build: a Raspberry Pi on wheels trying to spot threats before anyone else could.",
-    problem: "Schools need faster warning of security threats.",
-    built: "Raspberry Pi, Python and OpenCV. Face recognition at 99.38% accuracy and a DNN weapon detector at 90% for guns, rifles and knives, with live video and two-way communication.",
+    year: "7th grade", id: "copbot", title: "CopBot", tag: "School security robot",
+    blurb: "A Raspberry Pi robot using AI facial recognition and DNN weapon detection to spot intruders and stream live video.",
+    blurbCasual: "My first real build: a Raspberry Pi robot trying to spot threats and stream video without crashing mid-demo.",
+    block: { Stack: "Raspberry Pi, Python, OpenCV, ImageMagick", Accuracy: "99.38% face · 90% weapon DNN" },
+    problem: "Schools need faster warning of security threats and immediate situational awareness for responders.",
+    built: "Raspberry Pi board running Python, OpenCV, and ImageMagick. Integrated AI facial recognition (99.38% accuracy) for intruder detection and a Deep Neural Network (DNN) weapon detector (90% accuracy for guns, rifles, and knives), paired with live video streaming and 2-way communication.",
     broke: "[ADD: one thing that failed and how you fixed it]",
     result: "State science fair 3rd place (TXSEF) and regional 2nd place (DRSEF)."
   },
   {
-    year: "8th grade", title: "AssistBot", tag: "Companion robot for older adults",
-    blurb: "A ROS robot that checks on seniors living alone and calls for help.",
-    blurbCasual: "A ROS companion robot built to check in on seniors—and actually call for help if something goes wrong.",
-    problem: "Seniors and stroke or aphasia patients who live alone can go hours without anyone knowing they need help.",
-    built: "ROS, LiDAR mapping, a depth camera and a Raspberry Pi. It does wellness checks with face recognition, speaks questions, has non-verbal emergency buttons and places emergency calls with the Twilio API. Alexa handles medication reminders, stories and jokes.",
-    broke: "[ADD]",
-    result: "State science fair 1st place (TXSEF), regional 1st (DRSEF), and a Raspberry Pi Foundation feature."
+    year: "8th grade", id: "assistbot", title: "AssistBot", tag: "Companion robot for older adults",
+    blurb: "A ROS robot with LiDAR and depth vision that checks on seniors living alone and places emergency calls.",
+    blurbCasual: "A ROS companion robot built to check in on seniors living alone—and actually call for help as soon as it's needed.",
+    block: { Stack: "ROS, LiDAR, Depth Cam, Raspberry Pi", Comms: "Twilio API + Alexa API" },
+    problem: "Seniors and stroke or aphasia patients living alone can go hours without anyone knowing they need help.",
+    built: "ROS-based companion robot with LiDAR mapping, depth camera vision, and a Raspberry Pi. Runs autonomous wellness checks with facial recognition and text-to-speech inquiries, includes physical non-verbal distress buttons, places emergency calls via the Python Twilio API, and uses Alexa APIs for medication reminders, appointments, stories, and jokes.",
+    broke: "[ADD: one thing that failed and how you fixed it]",
+    result: "TXSEF 1st place ($500 ExxonMobil award), DRSEF 1st place, TI Best Engineering Project, and a Raspberry Pi Foundation feature.",
+    links: [{ label: "Raspberry Pi Feature", url: "https://www.raspberrypi.com/news/do-you-know-a-young-person-who-could-enter-this-years-coolest-projects/" }]
   },
   {
-    year: "9th grade", title: "CHIMERA", tag: "Multi-role home robot",
-    blurb: "One robot, four jobs: day caretaker, night guard, tutor and playmate.",
-    blurbCasual: "Tried cramming four different jobs into one robot. It was ambitious. I learned a lot.",
-    problem: "One family robot should cover care, safety and company.",
-    built: "Ubuntu 22.04, ROS2 on a Raspberry Pi 4B, Arduino motor control, LiDAR and IMU for mapping, a depth camera, face recognition and a Gemini voice assistant for emotional support.",
-    broke: "[ADD]",
-    result: "Regional honorable mention and the Terracon engineering award."
+    year: "9th grade", id: "chimera", title: "CHIMERA", tag: "Multi-role home robot",
+    blurb: "One Ubuntu/ROS2 robot covering daytime caretaking, night security, tutoring, and companionship.",
+    blurbCasual: "One robot trying to handle four different jobs at once. Definitely an ambitious detour.",
+    block: { Stack: "Ubuntu 22.04, ROS2, Pi 4B, Arduino", Sensors: "LiDAR, IMU, Depth Cam, Gemini AI" },
+    problem: "Families shouldn't need separate machines for elderly care, home security, tutoring, and companionship.",
+    built: "Ubuntu 22.04 with Python and ROS2 on a Raspberry Pi 4B, Arduino motor control, LiDAR and IMU mapping, and wireless teleoperation. Combines daytime wellness/medication reminders, night intruder detection and alerts, tutoring, and Gemini AI voice assistance with facial recognition and depth vision.",
+    broke: "[ADD: one thing that failed and how you fixed it]",
+    result: "DRSEF honorable mention and Terracon Engineering Excellence Award."
   },
   {
-    year: "10th grade", title: "Sensory fidget ring", tag: "Assistive design",
-    blurb: "A quiet print-in-place ring for autistic and neurodivergent users.",
-    blurbCasual: "A silent fidget ring I taught myself Fusion 360 to make—because loud plastic toys are the worst.",
-    problem: "Most fidget toys are loud or bright. My younger sibling and many adults need something discreet.",
-    built: "Self-taught Fusion 360. A 0.2 mm gap between the bands lets it spin after printing as one piece, with 20 rounded ridges.",
-    broke: "My two-material design with a flexible outer ring printed badly and was too bulky, so I rebuilt it in one material. That cut the prototype's bulk by 42%.",
-    result: "A working ring tested during timed school assignments."
+    year: "10th grade", id: "chitosan-coating", title: "Chitosan Implant Coating", tag: "Biomedical research (group project)",
+    blurb: "A natural, non-antibiotic coating using chitosan and essential oils to prevent orthopedic implant infections.",
+    blurbCasual: "A detour into biomedical engineering—testing natural plant oils to keep bacteria off metal implants.",
+    block: { Method: "Dip-coating on steel & titanium", Validation: "0.5 McFarland ZOI + SEM" },
+    problem: "Biofilm-forming bacteria (S. epidermidis and E. coli) cause dangerous infections on orthopedic implants.",
+    built: "Formulated a chitosan + essential oil coating (clove, oregano, cinnamon) applied via dip-coating onto stainless steel and titanium. Tested antibacterial efficacy using zone of inhibition (ZOI) assays standardized to 0.5 McFarland turbidity (up to 20 mm ZOI with 2% clove oil) and verified coating integrity with Scanning Electron Microscopy (SEM).",
+    broke: "[ADD: what you'd change or what failed during testing]",
+    result: "DRSEF 4th place, Microbiology."
   },
   {
-    year: "11th grade", title: "Slabsitter", tag: "Foundation protection system",
-    blurb: "An automatic watering system that keeps soil moisture steady around a house slab.",
-    blurbCasual: "Keeping North Texas clay soil from cracking house foundations, for under $150.",
-    problem: "North Texas clay soil swells and shrinks, which can crack foundations.",
-    built: "A soil moisture probe, Wi-Fi gateway, relay, solenoid valve and drip array in a 3D-printed enclosure, for under $150. A cloud pipeline holds watering when rain is forecast, and homeowners get a web portal.",
-    broke: "[ADD: a bug or failed trial]",
-    result: "Five controlled trials: 100% trigger reliability and +40.6% moisture gain versus 0.0% for the control. Next: [ADD pilots, customers]."
+    year: "10th grade", id: "fidget-ring", title: "Sensory Fidget Ring", tag: "MYP Personal Project",
+    blurb: "A discreet, quiet print-in-place mechanical fidget ring designed in Fusion 360 for autism and neurodivergence awareness.",
+    blurbCasual: "A quiet print-in-place ring I taught myself Fusion 360 to make, because most fidget toys are way too loud.",
+    block: { CAD: "Fusion 360 (self-taught)", Clearance: "0.2 mm print-in-place, 20 ridges" },
+    problem: "Most fidget toys are loud or distracting. My younger sibling and many adults need something quiet and discreet.",
+    built: "Modeled a print-in-place ring in Fusion 360 with a 0.2 mm clearance gap between bands so it spins as a single printed piece, featuring 20 rounded ridges.",
+    broke: "My two-material design with a flexible outer ring printed badly and was too bulky, so I rebuilt it in one material—cutting prototype bulk by 42%.",
+    result: "Working prototype presented at the Uplift Personal Project Exhibition."
   },
   {
-    year: "11th grade", title: "General-purpose robot", tag: "Robot for local businesses",
-    blurb: "One programmable robot for security, delivery and other jobs.",
-    blurbCasual: "One flexible robot so small businesses don't have to buy five different ones.",
-    problem: "Small businesses can't afford a different robot for each task.",
-    built: "[ADD: platform, sensors, software stack]. Documented on GitHub: [ADD link].",
-    broke: "[ADD]",
-    result: "[ADD: number of businesses and what the pilots showed]. Only write what is true."
+    year: "Active", id: "slabsitter", title: "Slabsitter", tag: "Closed-loop IoT foundation protection",
+    blurb: "An autonomous soil-moisture system (<$150 BOM) stabilizing North Texas clay around house slabs.",
+    blurbCasual: "Ongoing work keeping North Texas clay soil steady around house slabs, using sensors, valves, and weather data.",
+    block: { BOM: "< $150 (PETG enclosure)", Stack: "915 MHz WH51, GW1100, Make.com, Vercel" },
+    problem: "North Texas shrink-swell clay soils shift with moisture changes, putting residential slabs at risk of cracking.",
+    built: "Closed-loop IoT system using a 915 MHz dielectric soil moisture probe (WH51), Wi-Fi gateway (GW1100), dry-contact relay, 12V solenoid valve, and 25 PSI drip array in a custom 3D-printed PETG enclosure. Holds soil in the 20%–35% equilibrium zone via a Make.com, Google Sheets, and Vercel homeowner portal with >40% rain-forecast holds and corner-to-corner tilt tracking.",
+    broke: "[ADD: a recent bug, sensor quirk, or hardware snag and what it taught you]",
+    result: "5 controlled trials on local Rader sandy loam: 100% trigger reliability (+40.6% avg moisture gain vs. 0.0% control). 1st place at school; advancing to Uplift Charter Science Fair, DRSEF, and preparing provisional patent."
   },
   {
-    year: "2026", title: "Itchy Casts", tag: "Patent pending, co-inventor",
-    blurb: "A medical cast that uses cooling water and gentle vibration to relieve itching.",
-    blurbCasual: "A patent-pending cast that stops people from shoving coat hangers down their arm.",
-    problem: "Many cast patients get itching that makes them scratch with unsafe objects.",
-    built: "Team project at DiscoverSTEM with 5 other students and two mentors: internal water cooling, coin vibration motors and motorized air dampers.",
-    broke: "[ADD: what your team changed]",
+    year: "Active", id: "unnamed-autonomous-robot", title: "Unnamed Autonomous Robot", tag: "Work in progress",
+    blurb: "An adaptable autonomous robot built from scratch for real-world tasks like security, delivery, and shelving.",
+    blurbCasual: "No name yet because I'm still figuring out what it's becoming—currently 49% planned, 51% trial and error.",
+    block: { Status: "In progress (GitHub + Docs)", Applications: "Security, food service, shelving" },
+    problem: "Small businesses can't afford separate single-purpose robots for every repetitive task.",
+    built: "Designing a general-purpose autonomous robot from scratch that can be reprogrammed across tasks, documented on GitHub and Docs. [ADD: current hardware/sensor stack].",
+    broke: "[ADD: something that went sideways during testing]",
+    result: "Local businesses have expressed interest in exploring real-world pilot testing."
+  },
+  {
+    year: "2026", id: "itchy-casts", title: "Itchy Casts", tag: "Patent pending, co-inventor",
+    blurb: "A medical cast using internal water cooling, vibration, and motorized air dampers to relieve itching safely.",
+    blurbCasual: "A patent-pending cast built with a team to give people real relief from itching inside a cast.",
+    block: { Role: "Co-inventor (DiscoverSTEM)", Tech: "Water cooling, coin motors, air dampers" },
+    problem: "Cast patients frequently experience severe itching that leads them to scratch with unsafe objects.",
+    built: "Team project at DiscoverSTEM with 5 other students and 2 mentors integrating internal water cooling, coin vibration motors, and motorized air dampers.",
+    broke: "[ADD: what your team changed during prototyping]",
     result: "Patent pending."
   }
 ];
 
 const BROKE = [
-  "My fidget ring's two-material design failed, and the one-material redesign was better.",
+  "My fidget ring's two-material design printed badly and felt too bulky—rebuilding it in one material cut bulk by 42%.",
   "My chitosan implant-coating paper was rejected by a journal. [ADD what you changed and where it goes next.]",
-  "[ADD a Slabsitter or robot failure and what you learned.]"
+  "[ADD a Slabsitter or autonomous robot failure and what you learned.]"
 ];
 
 const USERS = [
-  { h: "Slabsitter", t: "[ADD: pilots, homeowners, companies. Number and a short quote.]" },
-  { h: "Robot pilots", t: "[ADD: number of businesses and what they used it for.]" },
-  { h: "Students taught", t: "[ADD: number of students taught at DiscoverSTEM and the Robotics Club.]" }
+  { h: "Slabsitter", t: "5 controlled trials on Rader sandy loam: 100% trigger reliability (+40.6% avg moisture gain vs. 0.0% control). Next: pitching Texas foundation repair companies & homeowner groups." },
+  { h: "Robot pilots", t: "Local businesses have expressed interest in real-world testing for security, food service, and shelving tasks." },
+  { h: "Students taught", t: "Led weekly engineering & coding workshops (10 hrs/wk) for ages 5–10 at Young Engineers E², plus mentoring teens at DiscoverSTEM and Robotics Club." }
 ];
 
 const WORDS = [
-  { h: "Whispers of the Erased", t: "A novel I wrote during NaNoWriMo and published on Amazon in 2024. It's about memory, identity and secrets. [ADD link]" },
-  { h: "Languages", t: "English, Urdu, Arabic (Modern Standard), Spanish, and I understand Punjabi. [ADD test scores when you have them.]" }
+  { h: "Whispers of the Erased", t: "A mystery/fiction novel I wrote during NaNoWriMo and self-published on Amazon in 2024—about memory, identity, loss, and secret truths. [ADD link]" },
+  { h: "Languages & writing", t: "English, Urdu, Arabic (Modern Standard), Spanish, and I understand Punjabi. Also applied to Scholastic Art & Writing Awards (Poetry)." }
 ];
 
 const PEOPLE = [
-  { h: "Robotics Club", t: "President. We build for the American Rocketry Competition and teach younger students. [ADD result]" },
-  { h: "DiscoverSTEM", t: "Assistant mentor, teaching leadership and entrepreneurship to teens." },
-  { h: "Toastmasters and school", t: "Treasurer at Futurestars Toastmasters; lead writer on the school Announcements Crew." }
+  { h: "Robotics Club (President)", t: "Competing in the American Rocketry Competition, running youth workshops, and building small-team projects (RC cars, student ID readers, singing -grams delivery)." },
+  { h: "DiscoverSTEM (Assistant Mentor)", t: "Teaching leadership and entrepreneurship to teens—public speaking, negotiation, and nonverbal communication." },
+  { h: "Toastmasters & Announcements", t: "Treasurer & Co-President at Futurestars Toastmasters (2nd place Humorous Speech); Lead Writer overseeing school broadcast scripts and crew." }
 ];
 
 const AWARDS = [
-  { y: "2026", n: "DRSEF 4th prize, Microbiology", o: "Dallas Regional Science and Engineering Fair", w: "Chitosan implant coating" },
-  { y: "2026", n: "Patent pending", o: "DiscoverSTEM", w: "Itchy Casts, co-inventor" },
-  { y: "2026", n: "AP Scholar Award", o: "College Board", w: "Scores of 3 or higher on 3+ exams" },
-  { y: "2025", n: "DRSEF honorable mention and Terracon Engineering Excellence Award", o: "DRSEF", w: "CHIMERA" },
-  { y: "2024", n: "TXSEF 1st place, Robotics and Intelligent Machines", o: "Texas Science and Engineering Fair", w: "AssistBot, with a $500 ExxonMobil award" },
-  { y: "2024", n: "DRSEF 1st place and Texas Instruments Best Engineering Project", o: "DRSEF", w: "AssistBot" },
-  { y: "2023", n: "TXSEF 3rd place and DRSEF 2nd place", o: "TXSEF and DRSEF", w: "CopBot" }
+  { y: "2026", n: "1st Place, 11th & 12th Grade Science Fair", o: "Uplift North Hills", w: "Slabsitter" },
+  { y: "2026", n: "DRSEF Beal Bank 4th Prize, Microbiology", o: "Dallas Regional Science and Engineering Fair", w: "Chitosan–essential oil implant coating" },
+  { y: "2026", n: "Patent Pending", o: "DiscoverSTEM", w: "Itchy Casts (co-inventor)" },
+  { y: "2026", n: "AP Scholar Award", o: "College Board", w: "Scores of 3+ on 3+ AP exams" },
+  { y: "2025", n: "DRSEF Honorable Mention & Terracon Award", o: "DRSEF", w: "CHIMERA (Engineering Excellence)" },
+  { y: "2025", n: "ISNA Science Jummah Science Fair, 2nd Place", o: "ISNA", w: "Engineering / Research" },
+  { y: "2025", n: "Bloomberg Finance Fundamentals", o: "Bloomberg", w: "Finance & markets certification" },
+  { y: "2024", n: "TXSEF 1st Place & $500 ExxonMobil Award", o: "Texas Science and Engineering Fair", w: "AssistBot (Robotics & Intelligent Machines)" },
+  { y: "2024", n: "DRSEF 1st Place & TI Best Engineering Project", o: "DRSEF", w: "AssistBot" },
+  { y: "2024", n: "Raspberry Pi Foundation Feature", o: "Raspberry Pi Foundation", w: "AssistBot (Coolest Projects)" },
+  { y: "2024", n: "ISNA Science Jummah Science Fair, 1st Place", o: "ISNA", w: "Engineering / Research" },
+  { y: "2023", n: "TXSEF 3rd Place & DRSEF 2nd Place", o: "TXSEF & DRSEF", w: "CopBot" }
 ];
