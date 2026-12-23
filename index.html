@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiba Taimoor | Robots that look after people at home</title>
+<meta name="description" content="Hiba Taimoor builds robots that look after people at home, from science fair prototypes to real customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a href="#top" class="logo">Hiba T.</a>
+  <a href="#timeline">Timeline</a><a href="#projects">Projects</a><a href="#users">Users</a><a href="#broke">What broke</a><a href="#awards">Awards</a><a href="#about">About</a><a href="#words">Words</a><a href="#contact">Contact</a>
+  <button class="btn icon" id="theme" aria-label="Toggle light and dark mode">Light</button>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <p class="pill"><span class="led"></span>Currently building: Slabsitter pilots</p>
+    <h1>Hiba Taimoor</h1>
+    <p class="lead">I build robots that look after people at home, and I'm taking them from science fair to real customers.</p>
+    <p class="muted">Class of 2028, Irving, Texas. Computer engineering and robotics.</p>
+    <div class="row">
+      <a class="btn" href="#projects">See the projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+    <div class="well demo"><p>[ADD: 30-second video of a robot working. Replace this box with a &lt;video&gt; tag.]</p></div>
+  </header>
+
+  <section id="timeline"><h2>Five years of robots</h2><p class="muted">The same question each time: who needs help at home?</p><ol class="card tl" id="tl"></ol></section>
+  <section id="projects"><h2>Projects</h2><div class="grid" id="grid"></div></section>
+  <section id="users"><h2>Real users</h2><p class="muted">Only documented numbers go here.</p><div class="grid three" id="usersGrid"></div></section>
+  <section id="broke"><h2>Things that broke</h2><div class="card"><ul class="list" id="brokeList"></ul></div></section>
+  <section id="words"><h2>Words and languages</h2><div class="grid two" id="wordsGrid"></div></section>
+  <section id="people"><h2>People I work with</h2><div class="grid three" id="peopleGrid"></div></section>
+  <section id="awards"><h2>Awards</h2><div class="card"><table class="awards"><thead><tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">For</th></tr></thead><tbody id="awardsBody"></tbody></table></div></section>
+  <section id="about"><h2>About</h2><div class="card about"><p>I started building robots for people who need help at home, and I keep going because each one teaches me what the next one should do better.</p><table class="block"><caption class="sr">About Hiba</caption><tr><th scope="row">School</th><td>Uplift North Hills</td></tr><tr><th scope="row">Class of</th><td>2028</td></tr><tr><th scope="row">Focus</th><td>Computer engineering and robotics</td></tr><tr><th scope="row">Languages</th><td>English, Urdu, Arabic (Modern Standard), Spanish</td></tr></table></div></section>
+  <section id="contact"><h2>Contact</h2><div class="card"><p>[ADD: email] &nbsp; [ADD: GitHub link] &nbsp; [ADD: resume link]</p></div></section>
+</main>
+<footer>&copy; 2026 Hiba Taimoor</footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <button class="btn icon close" id="close" aria-label="Close project">Close</button>
+  <h3 id="mTitle"></h3><p class="muted" id="mMeta"></p>
+  <div class="sheet" id="sheet">
+    <div id="viewer"><div class="stage well" id="stage"></div><p class="muted" id="cap"></p><div class="thumbs" id="thumbs"></div></div>
+    <div id="mBody"></div>
+  </div>
+</dialog>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
