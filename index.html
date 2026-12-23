@@ -1,56 +1,801 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiba Taimoor | Engineering and Robotics Portfolio</title>
-<meta name="description" content="Building robots to look after people at home, from science fair prototypes to real products.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiba Taimoor | Robots that look after people at home</title>
+  <meta name="description" content="Hiba Taimoor builds robots that look after people at home, from science fair prototypes to real customers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <a href="#top" class="logo">Hiba T.</a>
-  <a href="#timeline">Timeline</a><a href="#projects">Projects</a><a href="#users">Users</a><a href="#broke">What broke</a><a href="#awards">Awards</a><a href="#about">About</a><a href="#words">Words</a><a href="#contact">Contact</a>
-  <button class="btn icon" id="theme" aria-label="Toggle light and dark mode">Light</button>
-</nav>
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="logo">Hiba T.</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#projects">Projects</a>
+    <a href="#users">Users</a>
+    <a href="#broke">What broke</a>
+    <a href="#awards">Awards</a>
+    <a href="#about">About</a>
+    <a href="#words">Words</a>
+    <a href="#contact">Contact</a>
+    <button class="btn icon" id="vibeToggle" type="button" aria-label="Switch tone">Casual</button>
+    <button class="btn icon" id="theme" type="button" aria-label="Toggle light and dark mode">Light</button>
+  </nav>
 
-<main id="top">
-  <header class="hero">
-    <p class="pill"><span class="led"></span>Currently building: Slabsitter pilots</p>
-    <h1>Hiba Taimoor</h1>
-    <p class="lead">I build robots that look after people at home, and I'm taking them from science fair to real customers.</p>
-    <p class="muted">Class of 2028, Irving, Texas. Computer engineering and robotics.</p>
-    <div class="row">
-      <a class="btn" href="#projects">See the projects</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
+  <main id="top">
+    <header class="hero">
+      <p class="pill"><span class="led"></span><span id="heroPill">Currently building: Slabsitter pilots</span></p>
+      <h1>Hiba Taimoor</h1>
+      <p class="lead" id="heroLead">I build robots that look after people at home, and I'm taking them from science fair to real customers.</p>
+      <p class="muted" id="heroSub">Class of 2028, Irving, Texas. Computer engineering and robotics.</p>
+      <div class="row">
+        <a class="btn" href="#projects">See the projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="well demo">
+        <p>[ADD: 30-second video of a robot working. Replace this box with a &lt;video&gt; tag.]</p>
+      </div>
+    </header>
+
+    <section id="timeline">
+      <h2 id="tlH">Five years of robots</h2>
+      <p class="muted" id="tlSub">The same question each time: who needs help at home?</p>
+      <ol class="card tl" id="tl"></ol>
+    </section>
+
+    <section id="projects">
+      <h2 id="projectsH">Projects</h2>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="users">
+      <h2 id="usersH">Real users</h2>
+      <p class="muted">Only documented numbers go here.</p>
+      <div class="grid three" id="usersGrid"></div>
+    </section>
+
+    <section id="broke">
+      <h2 id="brokeH">Things that broke</h2>
+      <div class="card"><ul class="list" id="brokeList"></ul></div>
+    </section>
+
+    <section id="words">
+      <h2 id="wordsH">Words and languages</h2>
+      <div class="grid two" id="wordsGrid"></div>
+    </section>
+
+    <section id="people">
+      <h2 id="peopleH">People I work with</h2>
+      <div class="grid three" id="peopleGrid"></div>
+    </section>
+
+    <section id="awards">
+      <h2>Awards</h2>
+      <div class="card">
+        <table class="awards">
+          <thead><tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">For</th></tr></thead>
+          <tbody id="awardsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="card about">
+        <p id="aboutText">I started building robots for people who need help at home, and I keep going because each one teaches me what the next one should do better.</p>
+        <table class="block">
+          <caption class="sr">About Hiba</caption>
+          <tr><th scope="row">School</th><td>Uplift North Hills</td></tr>
+          <tr><th scope="row">Class of</th><td>2028</td></tr>
+          <tr><th scope="row">Focus</th><td>Computer engineering and robotics</td></tr>
+          <tr><th scope="row">Languages</th><td>English, Urdu, Arabic (Modern Standard), Spanish</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card"><p>[ADD: email] &nbsp; [ADD: GitHub link] &nbsp; [ADD: resume link]</p></div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Hiba Taimoor</footer>
+
+  <!-- Project Detail Dialog -->
+  <dialog id="modal" aria-labelledby="mTitle">
+    <button class="btn icon close" id="close" type="button" aria-label="Close project">Close</button>
+    <h3 id="mTitle"></h3>
+    <p class="muted" id="mMeta"></p>
+    <div class="sheet" id="sheet">
+      <div id="viewer">
+        <div class="stage well" id="stage"></div>
+        <p class="muted" id="cap"></p>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+      <div id="mBody"></div>
     </div>
-    <div class="well demo"><p>[ADD: 30-second video of a robot working. Replace this box with a &lt;video&gt; tag.]</p></div>
-  </header>
+  </dialog>
 
-  <section id="timeline"><h2>Five years of robots</h2><p class="muted">The same question each time: who needs help at home?</p><ol class="card tl" id="tl"></ol></section>
-  <section id="projects"><h2>Projects</h2><div class="grid" id="grid"></div></section>
-  <section id="users"><h2>Real users</h2><p class="muted">Only documented numbers go here.</p><div class="grid three" id="usersGrid"></div></section>
-  <section id="broke"><h2>Things that broke</h2><div class="card"><ul class="list" id="brokeList"></ul></div></section>
-  <section id="words"><h2>Words and languages</h2><div class="grid two" id="wordsGrid"></div></section>
-  <section id="people"><h2>People I work with</h2><div class="grid three" id="peopleGrid"></div></section>
-  <section id="awards"><h2>Awards</h2><div class="card"><table class="awards"><thead><tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">For</th></tr></thead><tbody id="awardsBody"></tbody></table></div></section>
-  <section id="about"><h2>About</h2><div class="card about"><p>I started building robots for people who need help at home, and I keep going because each one teaches me what the next one should do better.</p><table class="block"><caption class="sr">About Hiba</caption><tr><th scope="row">School</th><td>Uplift North Hills</td></tr><tr><th scope="row">Class of</th><td>2028</td></tr><tr><th scope="row">Focus</th><td>Computer engineering and robotics</td></tr><tr><th scope="row">Languages</th><td>English, Urdu, Arabic (Modern Standard), Spanish</td></tr></table></div></section>
-  <section id="contact"><h2>Contact</h2><div class="card"><p>[ADD: email] &nbsp; [ADD: GitHub link] &nbsp; [ADD: resume link]</p></div></section>
-</main>
-<footer>&copy; 2026 Hiba Taimoor</footer>
+  <!-- Ominous First-Visit Prompt -->
+  <dialog id="vibeModal" aria-labelledby="vibeTitle">
+    <div class="ominous-head">
+      <span class="led ominous-led" aria-hidden="true"></span>
+      <span class="ominous-code">CLEARANCE REQUIRED</span>
+    </div>
+    <h2 id="vibeTitle">You weren't supposed to see this yet.</h2>
+    <p class="ominous-sub">
+      Same builds. Same failures. Different version of the truth.
+      <br>Choose carefully<span class="cursor" aria-hidden="true">_</span>
+    </p>
+    <div class="ominous-actions">
+      <button class="btn ominous-btn" type="button" data-vibe="serious">
+        <strong>The Official Record</strong>
+        <span>Clean. Polished. What the judges saw.</span>
+      </button>
+      <button class="btn ghost ominous-btn" type="button" data-vibe="casual">
+        <strong>What Actually Happened</strong>
+        <span>Unfiltered. Slightly chaotic. Mostly honest.</span>
+      </button>
+    </div>
+  </dialog>
 
-<dialog id="modal" aria-labelledby="mTitle">
-  <button class="btn icon close" id="close" aria-label="Close project">Close</button>
-  <h3 id="mTitle"></h3><p class="muted" id="mMeta"></p>
-  <div class="sheet" id="sheet">
-    <div id="viewer"><div class="stage well" id="stage"></div><p class="muted" id="cap"></p><div class="thumbs" id="thumbs"></div></div>
-    <div id="mBody"></div>
-  </div>
-</dialog>
-<script src="projects.js"></script>
-<script src="app.js"></script>
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
+```[cite: 4]
+
+---
+
+### 2. `style.css`
+```css
+:root {
+  --bg: #182026;
+  --sh-dark: #10151a;
+  --sh-light: #202b33;
+  --accent: #22b8cf;
+  --accent-soft: rgb(34 184 207 / .14);
+  --ink: #e8f0f2;
+  --muted: #8fa3ad;
+}
+
+:root[data-theme="light"] {
+  --bg: #e4ecee;
+  --sh-dark: #c1cfd2;
+  --sh-light: #fff;
+  --accent: #0e7490;
+  --accent-soft: rgb(14 116 144 / .11);
+  --ink: #162228;
+  --muted: #51646d;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 Inter, system-ui, sans-serif;
+  transition: background .3s, color .3s;
+}
+
+h1, h2, h3, .btn, .logo { font-family: "Space Grotesk", sans-serif; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.5rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: .4rem; }
+h3 { font-size: 1.25rem; font-weight: 500; }
+a { color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+main { max-width: 62rem; margin: 0 auto; padding: 6.5rem 1.25rem 3rem; }
+section { margin-top: 4rem; }
+.muted { color: var(--muted); }
+.lead { font-size: 1.3rem; max-width: 38rem; margin: 1rem 0 .6rem; }
+
+.card {
+  background: var(--bg);
+  border-radius: 32px;
+  padding: 1.75rem;
+  box-shadow: 9px 9px 20px var(--sh-dark), -9px -9px 20px var(--sh-light);
+}
+.well {
+  background: var(--bg);
+  border-radius: 22px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: inset 6px 6px 12px var(--sh-dark), inset -6px -6px 12px var(--sh-light);
+}
+.demo {
+  margin-top: 2rem;
+  min-height: 11rem;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--muted);
+}
+
+.grid { display: grid; gap: 1.5rem; margin-top: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.grid.two { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+.nav {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  display: flex;
+  gap: .25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100% - 1.5rem);
+  padding: .45rem .6rem;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: 7px 7px 16px var(--sh-dark), -7px -7px 16px var(--sh-light);
+}
+.nav a { color: var(--ink); text-decoration: none; font-size: .9rem; padding: .4rem .75rem; border-radius: 999px; }
+.nav a:hover { color: var(--accent); }
+.logo { font-weight: 700; }
+
+.btn {
+  font-weight: 500;
+  font-size: .95rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  padding: .7rem 1.4rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 6px 6px 12px var(--sh-dark), -6px -6px 12px var(--sh-light);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: none; box-shadow: inset 4px 4px 9px var(--sh-dark), inset -4px -4px 9px var(--sh-light); }
+.btn.ghost { color: var(--accent); }
+.btn.icon { padding: .45rem 1rem; font-size: .85rem; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .45rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+  font-size: .9rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.led {
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: .3; box-shadow: none; } }
+
+.tag {
+  display: inline-block;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin: .15rem .25rem .15rem 0;
+}
+
+.tile {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  display: block;
+  width: 100%;
+  transition: transform .2s, box-shadow .2s;
+}
+.tile:hover { transform: translateY(-4px); }
+.tile:active { transform: none; box-shadow: inset 6px 6px 12px var(--sh-dark), inset -6px -6px 12px var(--sh-light); }
+.tile h3 { margin: .5rem 0 .3rem; }
+
+.tl { list-style: none; padding: 1.75rem; }
+.tl li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--accent-soft); }
+.tl li:last-child { border: 0; }
+.tl b { font-family: "Space Grotesk"; color: var(--accent); }
+
+.list { padding-left: 1.1rem; display: grid; gap: .9rem; }
+.reveal { opacity: 0; translate: 0 12px; transition: opacity .6s, translate .6s; }
+.reveal.in { opacity: 1; translate: 0 0; }
+
+dialog {
+  margin: auto;
+  max-width: 64rem;
+  width: calc(100% - 2rem);
+  border: 0;
+  color: var(--ink);
+  background: var(--bg);
+  border-radius: 32px;
+  padding: 2rem;
+  box-shadow: 12px 12px 28px var(--sh-dark), -12px -12px 28px var(--sh-light);
+}
+dialog[open] { animation: pop .3s ease; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+#mBody p { margin-top: .9rem; }
+#mBody b { display: block; font-family: "Space Grotesk"; }
+.close { float: right; }
+
+footer { text-align: center; color: var(--muted); padding: 2rem 1rem 3rem; font-size: .9rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.block {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: .9rem;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: inset 5px 5px 10px var(--sh-dark), inset -5px -5px 10px var(--sh-light);
+}
+.block th, .block td { text-align: left; padding: .55rem 1rem; vertical-align: top; }
+.block th { color: var(--muted); font-weight: 500; width: 34%; }
+.block tr + tr > * { border-top: 1px solid var(--accent-soft); }
+
+.awards { width: 100%; border-collapse: collapse; }
+.awards thead th { text-align: left; color: var(--muted); font-weight: 500; font-size: .85rem; padding: 0 .8rem .6rem 0; border-bottom: 1px solid var(--accent-soft); }
+.awards td, .awards tbody th { text-align: left; vertical-align: top; padding: .9rem .8rem .9rem 0; border-bottom: 1px solid var(--accent-soft); }
+.awards td:first-child { color: var(--accent); font-family: "Space Grotesk"; font-weight: 700; width: 4.5rem; }
+.awards tbody th { font-weight: 600; }
+.awards tbody th span { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+.about p { max-width: 38rem; margin-bottom: .5rem; }
+
+.sheet { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
+.sheet.solo { grid-template-columns: 1fr; }
+#viewer[hidden] { display: none; }
+#mBody { display: grid; gap: .8rem; align-content: start; }
+#mBody .well { margin: 0; }
+#mBody .block { margin-top: 0; }
+#mBody .btn { justify-self: start; }
+
+.stage { display: grid; place-items: center; min-height: 14rem; padding: .6rem; overflow: hidden; }
+.stage img, .stage video { max-width: 100%; max-height: 60vh; border-radius: 16px; }
+.thumbs { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.thumbs button {
+  border: 0;
+  border-radius: 999px;
+  padding: .4rem .9rem;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  box-shadow: 4px 4px 9px var(--sh-dark), -4px -4px 9px var(--sh-light);
+}
+.thumbs button[aria-current="true"] {
+  color: var(--accent);
+  box-shadow: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
+}
+
+/* ---------- Ominous First-Visit Prompt ---------- */
+#vibeModal {
+  max-width: 30rem;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgb(34 184 207 / 0.22);
+  box-shadow:
+    0 0 60px rgb(0 0 0 / 0.85),
+    inset 0 0 32px rgb(0 0 0 / 0.45),
+    12px 12px 28px var(--sh-dark),
+    -12px -12px 28px var(--sh-light);
+}
+#vibeModal[open] {
+  animation: ominous-in 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#vibeModal::backdrop {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.22) 0px,
+      rgb(0 0 0 / 0.22) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(circle at center, rgb(12 18 22 / 0.78), rgb(2 4 6 / 0.96));
+  backdrop-filter: blur(8px);
+}
+.ominous-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+.ominous-led { animation: pulse-slow 2.6s ease-in-out infinite; }
+#vibeTitle { font-size: 1.65rem; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.75rem; }
+.ominous-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.75rem; }
+.cursor { display: inline-block; margin-left: 2px; color: var(--accent); animation: blink 1.05s steps(1) infinite; }
+.ominous-actions { display: grid; gap: 0.9rem; }
+.ominous-btn {
+  display: grid;
+  gap: 0.2rem;
+  text-align: center;
+  padding: 1rem 1.35rem;
+  border-radius: 22px;
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ominous-btn strong { font-size: 1rem; font-weight: 700; }
+.ominous-btn span { font-family: Inter, system-ui, sans-serif; font-size: 0.82rem; font-weight: 400; color: var(--muted); }
+.ominous-btn:hover {
+  border-color: rgb(34 184 207 / 0.45);
+  box-shadow: 0 0 22px rgb(34 184 207 / 0.16), 6px 6px 12px var(--sh-dark), -6px -6px 12px var(--sh-light);
+}
+
+@keyframes ominous-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent); }
+  50% { opacity: 0.25; box-shadow: none; }
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 760px) { .sheet { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .tl li { grid-template-columns: 1fr; gap: .2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; translate: none; }
+}
+```[cite: 3]
+
+---
+
+### 3. `projects.js`
+```javascript
+// EDIT ME. Anything in [BRACKETS] is a placeholder. Only add numbers you can prove.
+const COPY = {
+  serious: {
+    pill: "Currently building: Slabsitter pilots",
+    lead: "I build robots that look after people at home, and I'm taking them from science fair to real customers.",
+    sub: "Class of 2028, Irving, Texas. Computer engineering and robotics.",
+    tlH: "Five years of robots",
+    tlSub: "The same question each time: who needs help at home?",
+    projectsH: "Projects",
+    usersH: "Real users",
+    brokeH: "Things that broke",
+    wordsH: "Words and languages",
+    peopleH: "People I work with",
+    about: "I started building robots for people who need help at home, and I keep going because each one teaches me what the next one should do better.",
+  },
+  casual: {
+    pill: "Currently breaking & fixing: Slabsitter",
+    lead: "I build robots that look after people at home—mostly because I kept wondering what happens if I wire enough stuff together and refuse to quit.",
+    sub: "Irving, TX · Class of 2028 · Robots, North Texas clay soil, and way too much CAD.",
+    tlH: "Five years of building things",
+    tlSub: "Same obsession every year: who needs help at home?",
+    projectsH: "Stuff I've built",
+    usersH: "People actually using this",
+    brokeH: "Stuff that broke (mostly on purpose)",
+    wordsH: "Off the workbench",
+    peopleH: "People I build with",
+    about: "I started building robots in 7th grade and somehow never stopped. When I'm not fighting ROS or a 3D printer, I'm writing novels (published one in 2024), messing with languages, or running school announcements and Toastmasters.",
+  }
+};
+
+const PROJECTS = [
+  {
+    year: "7th grade", title: "CopBot", tag: "School security robot",
+    blurb: "A Raspberry Pi robot that spots intruders and weapons and streams video to responders.",
+    blurbCasual: "My first real build: a Raspberry Pi on wheels trying to spot threats before anyone else could.",
+    problem: "Schools need faster warning of security threats.",
+    built: "Raspberry Pi, Python and OpenCV. Face recognition at 99.38% accuracy and a DNN weapon detector at 90% for guns, rifles and knives, with live video and two-way communication.",
+    broke: "[ADD: one thing that failed and how you fixed it]",
+    result: "State science fair 3rd place (TXSEF) and regional 2nd place (DRSEF)."
+  },
+  {
+    year: "8th grade", title: "AssistBot", tag: "Companion robot for older adults",
+    blurb: "A ROS robot that checks on seniors living alone and calls for help.",
+    blurbCasual: "A ROS companion robot built to check in on seniors—and actually call for help if something goes wrong.",
+    problem: "Seniors and stroke or aphasia patients who live alone can go hours without anyone knowing they need help.",
+    built: "ROS, LiDAR mapping, a depth camera and a Raspberry Pi. It does wellness checks with face recognition, speaks questions, has non-verbal emergency buttons and places emergency calls with the Twilio API. Alexa handles medication reminders, stories and jokes.",
+    broke: "[ADD]",
+    result: "State science fair 1st place (TXSEF), regional 1st (DRSEF), and a Raspberry Pi Foundation feature."
+  },
+  {
+    year: "9th grade", title: "CHIMERA", tag: "Multi-role home robot",
+    blurb: "One robot, four jobs: day caretaker, night guard, tutor and playmate.",
+    blurbCasual: "Tried cramming four different jobs into one robot. It was ambitious. I learned a lot.",
+    problem: "One family robot should cover care, safety and company.",
+    built: "Ubuntu 22.04, ROS2 on a Raspberry Pi 4B, Arduino motor control, LiDAR and IMU for mapping, a depth camera, face recognition and a Gemini voice assistant for emotional support.",
+    broke: "[ADD]",
+    result: "Regional honorable mention and the Terracon engineering award."
+  },
+  {
+    year: "10th grade", title: "Sensory fidget ring", tag: "Assistive design",
+    blurb: "A quiet print-in-place ring for autistic and neurodivergent users.",
+    blurbCasual: "A silent fidget ring I taught myself Fusion 360 to make—because loud plastic toys are the worst.",
+    problem: "Most fidget toys are loud or bright. My younger sibling and many adults need something discreet.",
+    built: "Self-taught Fusion 360. A 0.2 mm gap between the bands lets it spin after printing as one piece, with 20 rounded ridges.",
+    broke: "My two-material design with a flexible outer ring printed badly and was too bulky, so I rebuilt it in one material. That cut the prototype's bulk by 42%.",
+    result: "A working ring tested during timed school assignments."
+  },
+  {
+    year: "11th grade", title: "Slabsitter", tag: "Foundation protection system",
+    blurb: "An automatic watering system that keeps soil moisture steady around a house slab.",
+    blurbCasual: "Keeping North Texas clay soil from cracking house foundations, for under $150.",
+    problem: "North Texas clay soil swells and shrinks, which can crack foundations.",
+    built: "A soil moisture probe, Wi-Fi gateway, relay, solenoid valve and drip array in a 3D-printed enclosure, for under $150. A cloud pipeline holds watering when rain is forecast, and homeowners get a web portal.",
+    broke: "[ADD: a bug or failed trial]",
+    result: "Five controlled trials: 100% trigger reliability and +40.6% moisture gain versus 0.0% for the control. Next: [ADD pilots, customers]."
+  },
+  {
+    year: "11th grade", title: "General-purpose robot", tag: "Robot for local businesses",
+    blurb: "One programmable robot for security, delivery and other jobs.",
+    blurbCasual: "One flexible robot so small businesses don't have to buy five different ones.",
+    problem: "Small businesses can't afford a different robot for each task.",
+    built: "[ADD: platform, sensors, software stack]. Documented on GitHub: [ADD link].",
+    broke: "[ADD]",
+    result: "[ADD: number of businesses and what the pilots showed]. Only write what is true."
+  },
+  {
+    year: "2026", title: "Itchy Casts", tag: "Patent pending, co-inventor",
+    blurb: "A medical cast that uses cooling water and gentle vibration to relieve itching.",
+    blurbCasual: "A patent-pending cast that stops people from shoving coat hangers down their arm.",
+    problem: "Many cast patients get itching that makes them scratch with unsafe objects.",
+    built: "Team project at DiscoverSTEM with 5 other students and two mentors: internal water cooling, coin vibration motors and motorized air dampers.",
+    broke: "[ADD: what your team changed]",
+    result: "Patent pending."
+  }
+];
+
+const BROKE = [
+  "My fidget ring's two-material design failed, and the one-material redesign was better.",
+  "My chitosan implant-coating paper was rejected by a journal. [ADD what you changed and where it goes next.]",
+  "[ADD a Slabsitter or robot failure and what you learned.]"
+];
+
+const USERS = [
+  { h: "Slabsitter", t: "[ADD: pilots, homeowners, companies. Number and a short quote.]" },
+  { h: "Robot pilots", t: "[ADD: number of businesses and what they used it for.]" },
+  { h: "Students taught", t: "[ADD: number of students taught at DiscoverSTEM and the Robotics Club.]" }
+];
+
+const WORDS = [
+  { h: "Whispers of the Erased", t: "A novel I wrote during NaNoWriMo and published on Amazon in 2024. It's about memory, identity and secrets. [ADD link]" },
+  { h: "Languages", t: "English, Urdu, Arabic (Modern Standard), Spanish, and I understand Punjabi. [ADD test scores when you have them.]" }
+];
+
+const PEOPLE = [
+  { h: "Robotics Club", t: "President. We build for the American Rocketry Competition and teach younger students. [ADD result]" },
+  { h: "DiscoverSTEM", t: "Assistant mentor, teaching leadership and entrepreneurship to teens." },
+  { h: "Toastmasters and school", t: "Treasurer at Futurestars Toastmasters; lead writer on the school Announcements Crew." }
+];
+
+const AWARDS = [
+  { y: "2026", n: "DRSEF 4th prize, Microbiology", o: "Dallas Regional Science and Engineering Fair", w: "Chitosan implant coating" },
+  { y: "2026", n: "Patent pending", o: "DiscoverSTEM", w: "Itchy Casts, co-inventor" },
+  { y: "2026", n: "AP Scholar Award", o: "College Board", w: "Scores of 3 or higher on 3+ exams" },
+  { y: "2025", n: "DRSEF honorable mention and Terracon Engineering Excellence Award", o: "DRSEF", w: "CHIMERA" },
+  { y: "2024", n: "TXSEF 1st place, Robotics and Intelligent Machines", o: "Texas Science and Engineering Fair", w: "AssistBot, with a $500 ExxonMobil award" },
+  { y: "2024", n: "DRSEF 1st place and Texas Instruments Best Engineering Project", o: "DRSEF", w: "AssistBot" },
+  { y: "2023", n: "TXSEF 3rd place and DRSEF 2nd place", o: "TXSEF and DRSEF", w: "CopBot" }
+];
+```[cite: 2]
+
+---
+
+### 4. `app.js`
+```javascript
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const VIDEO = /\.(mp4|webm|mov)$/i;
+PROJECTS.forEach(p => p.id = p.id || slug(p.title));
+
+// Theme: dark by default, remembered in localStorage
+const root = document.documentElement, tbtn = $('#theme');
+function setTheme(t) {
+  root.dataset.theme = t;
+  tbtn.textContent = t === 'dark' ? 'Light' : 'Dark';
+  try { localStorage.setItem('theme', t); } catch (e) {}
+}
+let saved = 'dark';
+try { saved = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+setTheme(saved);
+tbtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+function table(obj) {
+  const t = el('table', 'block');
+  Object.entries(obj).forEach(([k, v]) => {
+    const r = el('tr');
+    const th = el('th', '', k);
+    th.scope = 'row';
+    r.append(th, el('td', '', v));
+    t.append(r);
+  });
+  return t;
+}
+
+// Timeline and tiles
+PROJECTS.forEach(p => {
+  const li = el('li');
+  li.append(el('b', '', p.year), el('span', '', p.title + ': ' + p.tag));
+  $('#tl').append(li);
+
+  const t = el('button', 'card tile reveal');
+  t.type = 'button';
+  t.dataset.pid = p.id;
+  t.append(el('span', 'tag', p.year), el('h3', '', p.title), el('p', 'muted blurb', p.blurb));
+  if (p.block) t.append(table(p.block));
+  t.onclick = () => { location.hash = 'project/' + p.id; };
+  $('#grid').append(t);
+});
+
+// Vibe / Tone Switcher (Serious vs. Casual) with ominous first-visit prompt
+const vibeModal = $('#vibeModal'), vibeBtn = $('#vibeToggle');
+function setVibe(v) {
+  const c = COPY[v] || COPY.serious;
+  root.dataset.vibe = v;
+  vibeBtn.textContent = v === 'serious' ? 'Casual' : 'Serious';
+  try { localStorage.setItem('vibe', v); } catch (e) {}
+
+  $('#heroPill').textContent = c.pill;
+  $('#heroLead').textContent = c.lead;
+  $('#heroSub').textContent = c.sub;
+  $('#tlH').textContent = c.tlH;
+  $('#tlSub').textContent = c.tlSub;
+  $('#projectsH').textContent = c.projectsH;
+  $('#usersH').textContent = c.usersH;
+  $('#brokeH').textContent = c.brokeH;
+  $('#wordsH').textContent = c.wordsH;
+  $('#peopleH').textContent = c.peopleH;
+  $('#aboutText').textContent = c.about;
+
+  document.querySelectorAll('.tile').forEach(tile => {
+    const p = PROJECTS.find(x => x.id === tile.dataset.pid);
+    if (p) tile.querySelector('.blurb').textContent = (v === 'casual' && p.blurbCasual) ? p.blurbCasual : p.blurb;
+  });
+}
+
+let savedVibe = null;
+try { savedVibe = localStorage.getItem('vibe'); } catch (e) {}
+if (savedVibe) {
+  setVibe(savedVibe);
+} else {
+  setVibe('serious');
+  vibeModal.showModal();
+}
+
+vibeModal.addEventListener('click', e => {
+  const b = e.target.closest('[data-vibe]');
+  if (!b) return;
+  setVibe(b.dataset.vibe);
+  vibeModal.close();
+});
+vibeBtn.onclick = () => setVibe(root.dataset.vibe === 'serious' ? 'casual' : 'serious');
+
+// Project dialog with photo and video viewer
+const modal = $('#modal');
+let cur = null, idx = 0, back = null;
+const src = (p, m) => 'media/' + p.id + '/' + m.file;
+
+function stage() {
+  const m = cur.media[idx], s = $('#stage');
+  s.replaceChildren();
+  if (VIDEO.test(m.file)) {
+    const v = el('video');
+    v.src = src(cur, m); v.controls = true; v.playsInline = true;
+    s.append(v);
+  } else {
+    const i = el('img');
+    i.src = src(cur, m); i.alt = m.caption || cur.title;
+    s.append(i);
+  }
+  $('#cap').textContent = m.caption || '';
+  document.querySelectorAll('#thumbs button').forEach((b, k) => b.setAttribute('aria-current', k === idx));
+}
+
+function openProject(id) {
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) return;
+  cur = p; idx = 0;
+  cur.media = (p.media || []).map(m => typeof m === 'string' ? { file: m } : m);
+  $('#mTitle').textContent = p.title;
+  $('#mMeta').textContent = p.year + ' | ' + p.tag;
+
+  const th = $('#thumbs');
+  th.replaceChildren();
+  if (cur.media.length > 1) {
+    cur.media.forEach((m, k) => {
+      const b = el('button', '', VIDEO.test(m.file) ? 'Video' : String(k + 1));
+      b.type = 'button';
+      b.onclick = () => { idx = k; stage(); };
+      th.append(b);
+    });
+  }
+  $('#viewer').hidden = !cur.media.length;
+  $('#sheet').classList.toggle('solo', !cur.media.length);
+  if (cur.media.length) stage();
+
+  const body = $('#mBody');
+  body.replaceChildren();
+  if (p.block) body.append(table(p.block));
+  [['The problem', p.problem], ['What I built', p.built], ['What broke', p.broke], ['The result', p.result]].forEach(([h, t]) => {
+    const d = el('div', 'well');
+    d.append(el('b', '', h), el('p', '', t));
+    body.append(d);
+  });
+  (p.links || []).forEach(l => {
+    const a = el('a', 'btn', l.label);
+    a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+    body.append(a);
+  });
+  if (!modal.open) { back = document.activeElement; modal.showModal(); }
+  modal.scrollTop = 0;
+}
+
+modal.addEventListener('close', () => {
+  $('#stage').replaceChildren();
+  if (location.hash.startsWith('#project/')) history.replaceState(null, '', location.pathname + '#projects');
+  if (back && back.focus) back.focus();
+});
+$('#close').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+modal.addEventListener('keydown', e => {
+  if (!cur || cur.media.length < 2 || e.target.closest('video')) return;
+  if (e.key === 'ArrowRight') { idx = (idx + 1) % cur.media.length; stage(); }
+  if (e.key === 'ArrowLeft') { idx = (idx - 1 + cur.media.length) % cur.media.length; stage(); }
+});
+
+function route() {
+  const m = location.hash.match(/^#project\/([\w-]+)/);
+  if (m) openProject(m[1]);
+  else if (modal.open) modal.close();
+}
+addEventListener('hashchange', route);
+route();
+
+// Other sections
+BROKE.forEach(t => $('#brokeList').append(el('li', '', t)));
+[['#usersGrid', USERS], ['#wordsGrid', WORDS], ['#peopleGrid', PEOPLE]].forEach(([s, data]) =>
+  data.forEach(d => {
+    const c = el('div', 'card reveal');
+    c.append(el('h3', '', d.h), el('p', 'muted', d.t));
+    $(s).append(c);
+  }));
+AWARDS.forEach(a => {
+  const r = el('tr');
+  r.append(el('td', '', a.y));
+  const th = el('th', '', a.n);
+  th.scope = 'row';
+  th.append(el('span', '', a.o));
+  r.append(th, el('td', '', a.w));
+  $('#awardsBody').append(r);
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+```[cite: 1]
+
+---
+
+To test the ominous prompt again after you click one of the buttons, run `localStorage.removeItem('vibe'); location.reload();` in your browser console. Whenever you're ready to swap in your `[ADD: ...]` items or add photos/videos to `media/<project-id>/`, just drop them in and you're live![cite: 2]
