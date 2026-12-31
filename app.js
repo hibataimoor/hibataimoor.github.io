@@ -88,7 +88,7 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + centered box modal)
+// 4. Projects (compact card + centered modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
 
@@ -148,7 +148,7 @@ SITE_DATA.projects.forEach((p) => {
   $("#projects-grid").append(card);
 });
 
-// Clean toggle boxes (no triangles; clicking the box toggles its content)
+// Clean toggle boxes (no triangles)
 function buildToggleBox(item, container) {
   const box = el("article", "toggle-box");
   box.tabIndex = 0;
