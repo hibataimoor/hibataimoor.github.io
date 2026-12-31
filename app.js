@@ -88,7 +88,7 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + click-to-open modal)
+// 4. Projects (compact card + centered box modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
 
@@ -115,12 +115,24 @@ function openProjectModal(p) {
     links.append(a);
   });
 
-  modal.showModal();
+  if (typeof modal.showModal === "function") {
+    if (!modal.open) modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
 }
 
-closeBtn.addEventListener("click", () => modal.close());
+function closeProjectModal() {
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
+}
+
+closeBtn.addEventListener("click", closeProjectModal);
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.close();
+  if (e.target === modal) closeProjectModal();
 });
 
 SITE_DATA.projects.forEach((p) => {
@@ -136,27 +148,51 @@ SITE_DATA.projects.forEach((p) => {
   $("#projects-grid").append(card);
 });
 
-// 5. Patent & Book (expandable drawers)
-SITE_DATA.patentBook.forEach((item) => {
-  const d = el("details", "drawer");
-  const s = el("summary");
-  const left = el("div");
-  left.append(el("p", "meta", item.meta), el("h3", "", item.title));
-  s.append(left, el("span", "drawer-toggle"));
-  d.append(s, el("p", "drawer-body", item.body));
-  $("#patent-book-grid").append(d);
-});
+// Clean toggle boxes (no triangles; clicking the box toggles its content)
+function buildToggleBox(item, container) {
+  const box = el("article", "toggle-box");
+  box.tabIndex = 0;
+  box.setAttribute("role", "button");
+  box.setAttribute("aria-expanded", "false");
 
-// 6. Clubs (expandable drawers)
-SITE_DATA.clubs.forEach((item) => {
-  const d = el("details", "drawer");
-  const s = el("summary");
+  const head = el("div", "toggle-head");
   const left = el("div");
   left.append(el("p", "meta", item.meta), el("h3", "", item.title));
-  s.append(left, el("span", "drawer-toggle"));
-  d.append(s, el("p", "drawer-body", item.body));
-  $("#clubs-list").append(d);
-});
+  const indicator = el("span", "toggle-indicator", "Open");
+  head.append(left, indicator);
+
+  const body = el("p", "toggle-body", item.body);
+  body.hidden = true;
+
+  function toggleState() {
+    const expanded = !body.hidden;
+    body.hidden = expanded;
+    box.classList.toggle("is-open", !expanded);
+    box.setAttribute("aria-expanded", String(!expanded));
+    indicator.textContent = expanded ? "Open" : "Close";
+  }
+
+  box.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    toggleState();
+  });
+
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleState();
+    }
+  });
+
+  box.append(head, body);
+  container.append(box);
+}
+
+// 5. Patent & Book
+SITE_DATA.patentBook.forEach((item) => buildToggleBox(item, $("#patent-book-grid")));
+
+// 6. Clubs
+SITE_DATA.clubs.forEach((item) => buildToggleBox(item, $("#clubs-list")));
 
 // 7. Volunteering & Teaching (timeline rows)
 SITE_DATA.teaching.forEach((item) => {
@@ -194,3 +230,23 @@ SITE_DATA.honors.forEach((h, i) => {
   row.append(el("span", "honor-idx", num), el("span", "honor-year", h.year), textWrap);
   $("#honors-list").append(row);
 });
+
+// Active nav highlight while scrolling
+const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+const sections = navLinks
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+if (sections.length && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+      });
+    },
+    { rootMargin: "-25% 0px -65% 0px" }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+}
