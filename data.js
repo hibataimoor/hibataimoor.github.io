@@ -7,7 +7,7 @@ const ACCESS_USERS = [
 const SITE_DATA = {
   general: [
     {
-      title: "Basic Profile",
+      title: "Basic Info",
       rows: [
         { k: "Name", v: "Hiba Taimoor" },
         { k: "Location", v: "Irving, TX (Dallas-Fort Worth)" },
