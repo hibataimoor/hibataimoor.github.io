@@ -130,6 +130,8 @@ nav a:hover {
   font-family: inherit;
   font-size: 0.9rem;
   padding: 0.65rem 1rem;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .btn-primary {
@@ -201,6 +203,27 @@ h1 {
   border-bottom: 1px solid var(--line);
 }
 
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1rem;
+  padding-bottom: 0.45rem;
+}
+
+.sec-head h2 {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--periwinkle);
+  font-family: "IBM Plex Mono", monospace;
+}
+
 .grid {
   display: grid;
   gap: 1rem;
@@ -208,6 +231,10 @@ h1 {
 
 .grid.two {
   grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.grid.three {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
 }
 
 .stack {
@@ -229,15 +256,15 @@ h1 {
 }
 
 .meta {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--periwinkle);
   font-family: "IBM Plex Mono", monospace;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .panel p {
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .panel ul {
@@ -261,23 +288,319 @@ h1 {
   border-bottom: 0;
 }
 
-.kv-k {
+.kv-k { color: var(--muted); }
+.kv-v { color: var(--ice); text-align: right; }
+
+/* Academics & Standardized Testing */
+.acad-sub h4 {
+  font-size: 0.86rem;
+  color: var(--periwinkle);
+  font-family: "IBM Plex Mono", monospace;
+  margin-bottom: 0.35rem;
+  margin-top: 0.95rem;
+}
+
+.acad-sub h4:first-of-type {
+  margin-top: 0.4rem;
+}
+
+.acad-sub ul {
+  margin-top: 0.25rem;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.score-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.score-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem 0.9rem;
+}
+
+.score-box .num {
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ice);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.score-box .lbl {
+  font-size: 0.76rem;
   color: var(--muted);
 }
 
-.kv-v {
+/* Clickable Project Cards */
+.proj-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.4rem;
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+
+.proj-card:hover {
+  border-color: var(--indigo);
+  background: var(--surface-2);
+  transform: translateY(-2px);
+}
+
+.proj-card h3 {
+  font-size: 1.05rem;
   color: var(--ice);
-  text-align: right;
 }
 
-.honor-item {
-  padding: 0.65rem 0;
-  border-bottom: 1px solid rgba(184, 186, 255, 0.08);
-  font-size: 0.94rem;
+.proj-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.honor-item:last-child {
-  border-bottom: 0;
+.proj-open {
+  font-size: 0.78rem;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--periwinkle);
+  margin-top: 0.35rem;
+}
+
+/* Expandable Drawers (Patent/Book + Clubs) */
+details.drawer {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem 1.3rem;
+}
+
+details.drawer[open] {
+  border-color: var(--periwinkle);
+  background: var(--surface-2);
+}
+
+details.drawer summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+details.drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+details.drawer summary h3 {
+  font-size: 1.02rem;
+  color: var(--ice);
+}
+
+.drawer-toggle {
+  font-size: 0.78rem;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--periwinkle);
+  flex-shrink: 0;
+}
+
+details.drawer[open] .drawer-toggle::after {
+  content: "−";
+}
+
+details.drawer:not([open]) .drawer-toggle::after {
+  content: "+";
+}
+
+.drawer-body {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(184, 186, 255, 0.12);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+/* Teaching Left-Border Timeline */
+.timeline-list {
+  display: grid;
+  gap: 0.9rem;
+  border-left: 2px solid rgba(102, 102, 255, 0.45);
+  padding-left: 1.25rem;
+}
+
+.tl-item {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.tl-item h3 {
+  font-size: 1rem;
+  color: var(--ice);
+}
+
+/* Compact Program Cards */
+.prog-card {
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+}
+
+.prog-card h3 {
+  font-size: 0.98rem;
+  color: var(--ice);
+  margin-bottom: 0.25rem;
+}
+
+.prog-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Honors Stat Strip & Numbered Grid */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(102, 102, 255, 0.18), var(--surface));
+  border: 1px solid rgba(184, 186, 255, 0.28);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+}
+
+.stat-card .big {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ice);
+  font-family: "IBM Plex Mono", monospace;
+  line-height: 1.1;
+}
+
+.stat-card .label {
+  font-size: 0.78rem;
+  color: var(--periwinkle);
+  margin-top: 0.25rem;
+}
+
+.honor-grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.honor-row {
+  display: grid;
+  grid-template-columns: 2.5rem 4.2rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 1.1rem;
+}
+
+.honor-idx {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--indigo);
+  font-weight: 500;
+}
+
+.honor-year {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--periwinkle);
+}
+
+.honor-text {
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.honor-text strong {
+  color: var(--ice);
+}
+
+.honor-link {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--ice);
+  border-bottom: 1px solid var(--indigo);
+  text-decoration: none;
+}
+
+.honor-link:hover {
+  color: var(--periwinkle);
+}
+
+/* Modal */
+.modal {
+  margin: auto;
+  width: min(92vw, 40rem);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid rgba(184, 186, 255, 0.3);
+  border-radius: 16px;
+  padding: 1.75rem;
+}
+
+.modal::backdrop {
+  background: rgba(6, 6, 12, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-top h3 {
+  font-size: 1.35rem;
+  color: var(--ice);
+}
+
+.modal-lead {
+  font-size: 0.96rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.modal-specs {
+  display: grid;
+  gap: 0.45rem;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.88rem;
+}
+
+.modal-links {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
 }
 
 .foot {
@@ -291,4 +614,11 @@ h1 {
   gap: 0.75rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .honor-row {
+    grid-template-columns: 2rem 3.5rem 1fr;
+    gap: 0.5rem;
+  }
 }
