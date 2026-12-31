@@ -88,20 +88,9 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + category filter + click-to-open modal)
+// 4. Projects (compact card + smooth modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
-
-function classifyProject(p) {
-  const text = `${p.title} ${p.meta} ${p.short} ${p.summary}`.toLowerCase();
-  if (text.includes("chitosan") || text.includes("biomedical") || text.includes("microbiology")) {
-    return "Biotech";
-  }
-  if (text.includes("fidget") || text.includes("3d") || text.includes("fusion 360") || text.includes("petg")) {
-    return "Hardware & CAD";
-  }
-  return "Robotics & IoT";
-}
 
 function openProjectModal(p) {
   $("#modal-meta").textContent = p.meta;
@@ -126,55 +115,38 @@ function openProjectModal(p) {
     links.append(a);
   });
 
-  modal.showModal();
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
 }
 
-closeBtn.addEventListener("click", () => modal.close());
+function closeProjectModal() {
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
+}
+
+closeBtn.addEventListener("click", closeProjectModal);
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) modal.close();
+  if (e.target === modal) closeProjectModal();
 });
 
-const projectsSec = $("#projects");
-const projectsGrid = $("#projects-grid");
-const filterBar = el("div", "filter-bar");
-const categories = ["All", "Robotics & IoT", "Hardware & CAD", "Biotech"];
-let activeFilter = "All";
-
-const projectCards = SITE_DATA.projects.map((p) => {
-  const cat = classifyProject(p);
+SITE_DATA.projects.forEach((p) => {
   const card = el("button", "proj-card");
   card.type = "button";
-  card.dataset.category = cat;
   card.append(
-    el("p", "meta", `${p.meta} · ${cat}`),
+    el("p", "meta", p.meta),
     el("h3", "", p.title),
     el("p", "", p.short),
     el("span", "proj-open", "View details →")
   );
   card.addEventListener("click", () => openProjectModal(p));
-  projectsGrid.append(card);
-  return { card, cat };
+  $("#projects-grid").append(card);
 });
-
-function applyProjectFilter(cat) {
-  activeFilter = cat;
-  filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(btn.dataset.cat === cat));
-  });
-  projectCards.forEach(({ card, cat: itemCat }) => {
-    card.hidden = cat !== "All" && itemCat !== cat;
-  });
-}
-
-categories.forEach((cat) => {
-  const btn = el("button", "filter-btn", cat);
-  btn.type = "button";
-  btn.dataset.cat = cat;
-  btn.setAttribute("aria-pressed", String(cat === activeFilter));
-  btn.addEventListener("click", () => applyProjectFilter(cat));
-  filterBar.append(btn);
-});
-projectsSec.insertBefore(filterBar, projectsGrid);
 
 // 5. Patent & Book (expandable drawers)
 SITE_DATA.patentBook.forEach((item) => {
