@@ -7,7 +7,7 @@ const ACCESS_USERS = [
 const SITE_DATA = {
   general: [
     {
-      title: "Identity & Location",
+      title: "Basic Profile",
       rows: [
         { k: "Name", v: "Hiba Taimoor" },
         { k: "Location", v: "Irving, TX (Dallas-Fort Worth)" },
@@ -19,10 +19,9 @@ const SITE_DATA = {
     {
       title: "Academic Direction",
       rows: [
-        { k: "Intended Degree", v: "BS Mechanical / Computer Engineering" },
+        { k: "Intended Degree", v: "BS Mechanical / Computer / Electrical & Computer Engineering (ECE)" },
         { k: "Focus", v: "Robotics & Mechatronics" },
-        { k: "Target Schools", v: "UT Dallas, UT Arlington, UT Austin, Texas A&M, Rice, MIT, Stanford, CMU, Northwestern, UPenn, Columbia, Johns Hopkins, Princeton" },
-        { k: "Household Context", v: "Family of 6; autistic younger sibling & elderly grandmother" }
+        { k: "Target Colleges", v: "Aiming for top engineering programs (e.g., MIT, CMU, Rice, Stanford) alongside strong Texas schools (e.g., UT Austin, Texas A&M, UT Dallas)." }
       ]
     }
   ],
@@ -31,7 +30,7 @@ const SITE_DATA = {
     {
       period: "10th - 12th Grade",
       school: "Uplift North Hills",
-      detail: "Rank 15/126 (DNR on Common App and portals unless requested)."
+      detail: "School officially states Do Not Rank (DNR). Internal estimate is 15/126, calculated using weighted GPA and subject to change every semester."
     },
     {
       period: "9th Grade",
@@ -42,22 +41,128 @@ const SITE_DATA = {
 
   academics: [
     {
-      title: "GPA & Coursework Summary",
-      meta: "9th - 11th + Planned 12th",
-      bullets: [
-        "9th Grade (Islamic School of Irving): Rank 3/58, AVG 97.0588, CUM GPA 4.6563, WT 8.5. AP Human Geography (98, AP exam: 5), Pre-AP Biology (98), Geometry (97), Computer Science (99), English I (97), Arabic I (96), Honors Quran I (99), Islamic Studies (97). Dual Credit (Dallas College): Art Appreciation (A), Intro to Computing (A), Learning Framework (A), Texas Government (A), US History (A).",
-        "10th Grade (Uplift North Hills): UW GPA 3.98, W GPA ~4.29. English II Honors MYP (99), CTE Capstone I (100), Spanish I MYP (98), Digital Design (97), Chemistry MYP Honors (96), Art I MYP (95), Algebra II MYP Honors (95), World History AP (93, AP exam: 4), AP Chemistry self-study (3). Dual Credit (Dallas College): Federal Government (A).",
-        "11th Grade (Current): 4.0 UW GPA, ~4.28 W GPA. IB Diploma Year 1: IB Language & Literature HL, IB History of the Americas HL, IB Psychology SL, IB Math AA SL, IB Physics SL, TOK; Spanish II elective. Planned AP self-study (May 2027): AP Computer Science A, AP Statistics. Planned Dual Credit (Summer 2027): Macroeconomics.",
-        "12th Grade (Planned): IB Diploma Year 2 with IB Psychology HL upgrade, IB Spanish Ab Initio SL, EE + TOK + CAS; AP bridge self-study for AP Calculus BC, AP Physics C: Mechanics, and AP Physics C: E&M (due to school IB/AP course limits)."
+      title: "9th Grade — Islamic School of Irving",
+      meta: "Rank 3/58 · AVG 97.0588 · CUM GPA 4.6563 · WT 8.5",
+      groups: [
+        {
+          heading: "High School Coursework",
+          items: [
+            "AP Human Geography (98 · AP Exam: 5)",
+            "Pre-AP Biology (98)",
+            "Geometry (97)",
+            "Computer Science (99)",
+            "English I (97)",
+            "Arabic I (96)",
+            "Honors Quran I (99)",
+            "Islamic Studies (97)"
+          ]
+        },
+        {
+          heading: "Dual Credit (Dallas College)",
+          items: [
+            "Art Appreciation (A)",
+            "Intro to Computing (A)",
+            "Learning Framework (A)",
+            "Texas Government (A)",
+            "US History (A)"
+          ]
+        }
+      ]
+    },
+    {
+      title: "10th Grade — Uplift North Hills",
+      meta: "UW GPA 3.98 · W GPA ~4.29",
+      groups: [
+        {
+          heading: "High School Coursework",
+          items: [
+            "English II Honors MYP (99)",
+            "CTE Capstone I (100)",
+            "Spanish I MYP (98)",
+            "Digital Design (97)",
+            "Chemistry MYP Honors (96)",
+            "Art I MYP (95)",
+            "Algebra II MYP Honors (95)",
+            "World History AP (93 · AP Exam: 4)",
+            "AP Chemistry self-study (AP Exam: 3)"
+          ]
+        },
+        {
+          heading: "Dual Credit (Dallas College)",
+          items: [
+            "Federal Government (A)"
+          ]
+        }
+      ]
+    },
+    {
+      title: "11th Grade — Uplift North Hills (Current)",
+      meta: "UW GPA 4.0 · W GPA ~4.28 · IB Diploma Year 1",
+      groups: [
+        {
+          heading: "Current Coursework",
+          items: [
+            "IB Language & Literature HL",
+            "IB History of the Americas HL",
+            "IB Psychology SL",
+            "IB Math AA SL",
+            "IB Physics SL",
+            "Theory of Knowledge (TOK)",
+            "Spanish II (elective)"
+          ]
+        },
+        {
+          heading: "Planned Self-Study & Summer Dual Credit",
+          items: [
+            "AP Computer Science A (May 2027)",
+            "AP Statistics (May 2027)",
+            "Macroeconomics — Dual Credit (Summer 2027)"
+          ]
+        }
+      ]
+    },
+    {
+      title: "12th Grade — Planned",
+      meta: "IB Diploma Year 2 + AP Bridge Self-Study",
+      groups: [
+        {
+          heading: "IB Coursework",
+          items: [
+            "IB Psychology HL (upgrade from SL)",
+            "IB Spanish Ab Initio SL",
+            "Extended Essay (EE) + TOK + CAS"
+          ]
+        },
+        {
+          heading: "Planned AP Bridge Self-Study",
+          items: [
+            "AP Calculus BC",
+            "AP Physics C: Mechanics",
+            "AP Physics C: Electricity & Magnetism"
+          ]
+        }
       ]
     },
     {
       title: "Standardized Testing",
-      meta: "SAT Complete at 1530 · ACT Planned",
-      bullets: [
-        "SAT 5 (Dec 2026): 1530 (740 RW / 790 Math) — final attempt.",
-        "Earlier SAT scores: 1470 (Nov 2026: 720 RW / 750 Math), 1460 (Sep 2026: 730 RW / 730 Math), 1390 (Aug 2026: 730 RW / 660 Math), 1370 (Mar 2026: 710 RW / 660 Math).",
-        "ACT: Scheduled for March 2027 (school requirement)."
+      meta: "SAT Complete · ACT Scheduled",
+      highlights: [
+        { num: "1530", lbl: "Final SAT (Dec 2026)" },
+        { num: "740", lbl: "Reading & Writing" },
+        { num: "790", lbl: "Math" },
+        { num: "Mar 2027", lbl: "ACT (School Req)" }
+      ],
+      groups: [
+        {
+          heading: "SAT Attempt History",
+          items: [
+            "SAT 5 (Dec 2026): 1530 — 740 RW / 790 Math (Final)",
+            "SAT 4 (Nov 2026): 1470 — 720 RW / 750 Math",
+            "SAT 3 (Sep 2026): 1460 — 730 RW / 730 Math",
+            "SAT 2 (Aug 2026): 1390 — 730 RW / 660 Math",
+            "SAT 1 (Mar 2026): 1370 — 710 RW / 660 Math"
+          ]
+        }
       ]
     }
   ],
@@ -65,38 +170,84 @@ const SITE_DATA = {
   projects: [
     {
       title: "Slabsitter",
-      meta: "11th Grade · In Progress",
-      summary: "Closed-loop IoT foundation moisture system (<$150 BOM) using a 915 MHz WH51 probe, GW1100 gateway, relay, 12V solenoid valve, 25 PSI drip array, custom PETG housing, and a Make.com / Google Sheets / Vercel pipeline with >40% rain holds and tilt tracking. Five trials on Rader sandy loam reached 100% trigger reliability (+40.6% moisture gain vs. 0.0% control). 1st place at school; advancing toward Uplift Charter fair, DRSEF, TXSEF, and provisional patent prep."
+      meta: "11th Grade · Active",
+      short: "Closed-loop IoT soil-moisture system stabilizing North Texas clay around house foundations.",
+      summary: "Low-cost (<$150 BOM) autonomous irrigation and monitoring system built to keep North Texas shrink-swell clay in a steady 20%–35% moisture zone.",
+      specs: [
+        { k: "Hardware", v: "915 MHz WH51 probe, GW1100 gateway, dry-contact relay, 12V solenoid valve, 25 PSI drip array, custom PETG enclosure" },
+        { k: "Software", v: "Make.com, Google Sheets, Vercel homeowner portal with >40% rain-forecast holds and corner-to-corner tilt tracking" },
+        { k: "Testing", v: "5 controlled trials on Rader sandy loam: 100% trigger reliability (+40.6% avg moisture gain vs. 0.0% control)" },
+        { k: "Status", v: "1st place at school; advancing to Uplift Charter fair, DRSEF, TXSEF, and provisional patent prep" }
+      ]
     },
     {
       title: "Unnamed Autonomous Robot",
-      meta: "11th Grade · In Progress",
-      summary: "General-purpose autonomous robot built from scratch for adaptable tasks such as security, food service, and shelving. Documented on GitHub and Docs, with local businesses interested in pilot testing."
+      meta: "11th Grade · Active",
+      short: "General-purpose autonomous robot designed from scratch for adaptable real-world tasks.",
+      summary: "A modular autonomous platform aimed at small businesses that can be repurposed across security, food service, and shelving.",
+      specs: [
+        { k: "Target Tasks", v: "Security, food service, and shelving" },
+        { k: "Documentation", v: "Tracked on GitHub and Docs" },
+        { k: "Interest", v: "Local businesses interested in exploring real-world pilot testing" }
+      ]
     },
     {
-      title: "Sensory Fidget Ring (MYP Personal Project)",
-      meta: "10th Grade · Fusion 360",
-      summary: "Print-in-place ring with a 0.2 mm gap and 20 rounded ridges for discreet neurodivergent/autism support. Rebuilt from a bulky two-material version into a single material, cutting prototype bulk by 42%."
+      title: "Sensory Fidget Ring",
+      meta: "10th Grade · MYP Personal Project",
+      short: "Quiet, print-in-place mechanical fidget ring designed in Fusion 360.",
+      summary: "Built to provide discreet tactile feedback for autism and neurodivergence support without the noise of typical fidget toys.",
+      specs: [
+        { k: "CAD", v: "Fusion 360 (self-taught)" },
+        { k: "Design", v: "0.2 mm clearance print-in-place gap with 20 rounded ridges" },
+        { k: "Iteration", v: "Rebuilt from bulky two-material version into one material, cutting prototype bulk by 42%" }
+      ]
     },
     {
-      title: "Chitosan - Essential Oil Implant Coating",
-      meta: "10th Grade · Group Biomedical Project",
-      summary: "Dip-coated chitosan with clove, oregano, and cinnamon oils onto stainless steel and titanium. Tested against S. epidermidis and E. coli at 0.5 McFarland turbidity (up to 20 mm ZOI with 2% clove oil) and checked via SEM."
+      title: "Chitosan Implant Coating",
+      meta: "10th Grade · Group Biomedical",
+      short: "Natural antibacterial dip-coating for orthopedic steel and titanium implants.",
+      summary: "Group research testing chitosan blended with clove, oregano, and cinnamon essential oils to prevent biofilm infections without traditional antibiotics.",
+      specs: [
+        { k: "Substrates", v: "Stainless steel and titanium (dip-coated)" },
+        { k: "Validation", v: "0.5 McFarland turbidity ZOI assays vs. S. epidermidis & E. coli; verified via SEM" },
+        { k: "Result", v: "Up to 20 mm ZOI with 2% clove oil; DRSEF 4th Prize (Microbiology)" }
+      ]
     },
     {
       title: "CHIMERA",
       meta: "9th Grade · ROS2 & Ubuntu 22.04",
-      summary: "Multi-role robot on Raspberry Pi 4B and Arduinos with LiDAR, IMU, depth camera, facial recognition, teleoperation, and Gemini voice/support for caretaking, night security, tutoring, and companionship."
+      short: "Multi-role home robot covering caretaking, security, tutoring, and companionship.",
+      summary: "Combined daytime wellness reminders, night intruder detection, tutoring, and voice assistance inside a single ROS2 platform.",
+      specs: [
+        { k: "Compute & OS", v: "Ubuntu 22.04, ROS2, Raspberry Pi 4B, Arduino motor control" },
+        { k: "Sensors & AI", v: "LiDAR, IMU, depth camera, facial recognition, Gemini AI voice, wireless teleoperation" },
+        { k: "Result", v: "DRSEF Honorable Mention & Terracon Engineering Excellence Award" }
+      ]
     },
     {
       title: "AssistBot",
       meta: "8th Grade · ROS Companion Robot",
-      summary: "LiDAR, depth camera, and Raspberry Pi robot for seniors and stroke/aphasia patients living alone, featuring wellness checks, non-verbal distress buttons, Twilio calls, and Alexa reminders/stories."
+      short: "Autonomous companion robot checking on seniors and stroke/aphasia patients.",
+      summary: "Designed to run wellness checks, respond to non-verbal distress buttons, place emergency calls, and offer medication reminders and stories.",
+      specs: [
+        { k: "Hardware", v: "ROS, LiDAR, depth camera, Raspberry Pi, physical distress buttons" },
+        { k: "Integrations", v: "Python Twilio API (emergency calls) + Alexa API (reminders, stories, jokes)" },
+        { k: "Result", v: "TXSEF 1st Place ($500 ExxonMobil), DRSEF 1st Place, TI Best Engineering, Raspberry Pi Feature" }
+      ],
+      links: [
+        { label: "Read Raspberry Pi Feature", url: "https://www.raspberrypi.com/news/do-you-know-a-young-person-who-could-enter-this-years-coolest-projects/" }
+      ]
     },
     {
       title: "CopBot",
       meta: "7th Grade · Raspberry Pi & OpenCV",
-      summary: "Security prototype using Python, OpenCV, and ImageMagick with facial recognition (99.38% accuracy), DNN weapon detection (90% accuracy for guns, rifles, and knives), live video, and two-way audio."
+      short: "School security prototype with facial recognition and weapon detection.",
+      summary: "Built to identify threats earlier and stream live video with two-way communication for faster situational awareness.",
+      specs: [
+        { k: "Stack", v: "Raspberry Pi, Python, OpenCV, ImageMagick" },
+        { k: "Accuracy", v: "99.38% facial recognition · 90% DNN weapon detection (guns, rifles, knives)" },
+        { k: "Result", v: "TXSEF 3rd Place & DRSEF 2nd Place (Robotics & Intelligent Machines)" }
+      ]
     }
   ],
 
@@ -104,35 +255,35 @@ const SITE_DATA = {
     {
       title: "Patent Pending: Itchy Casts",
       meta: "2026 · Co-Inventor (DiscoverSTEM)",
-      summary: "Co-invented a medical cast relief system combining internal water cooling, coin vibration motors, and motorized air dampers with five fellow students and two mentors."
+      body: "Co-invented a medical cast relief system combining internal water cooling, coin vibration motors, and motorized air dampers with five fellow students and two mentors to help patients avoid unsafe scratching inside casts."
     },
     {
       title: "Book: Whispers of the Erased",
       meta: "2024 (9th Grade) · Self-Published on Amazon",
-      summary: "Mystery/fiction novel written for NaNoWriMo about memory, identity, loss, and hidden truths, covering writing, editing, formatting, cover design, and publishing."
+      body: "Mystery/fiction novel written for NaNoWriMo about memory, identity, loss, and hidden truths. Handled writing, editing, formatting, cover design, and self-publishing."
     }
   ],
 
   clubs: [
     {
-      title: "Robotics Club (President, Oct 2026)",
+      title: "Robotics Club — President (Oct 2026)",
       meta: "Competition & Member Builds",
-      summary: "Preparing for the American Rocketry Competition, running youth workshops, and guiding members through RC cars, student ID readers, and a singing -grams delivery build."
+      body: "Preparing for the American Rocketry Competition, running youth workshops, and guiding members through RC cars, student ID readers, and a singing-grams delivery build."
     },
     {
       title: "Futurestars Toastmasters Youth Club",
       meta: "Member since 8th Grade · Treasurer & Co-President",
-      summary: "Weekly speech practice, Table Topics Master, and General Evaluator; 2nd place in the annual Humorous Speech Contest."
+      body: "Weekly speech practice, Table Topics Master, and General Evaluator; earned 2nd place in the annual Humorous Speech Contest."
     },
     {
       title: "Announcements Crew",
-      meta: "Main Writer (10th-11th) · Lead Writer (11th-12th)",
-      summary: "Writes and edits daily morning broadcast scripts and coordinates student writers, anchors, and social media workflows."
+      meta: "Main Writer (10th–11th) · Lead Writer (11th–12th)",
+      body: "Writes and edits daily morning broadcast scripts and coordinates student writers, anchors, and social media workflows."
     },
     {
       title: "Academic & Honor Activities",
       meta: "Scholastic Art & Writing · PTK · Bloomberg",
-      summary: "Submitted poetry to Scholastic Art & Writing Awards; selected for Uplift writing exhibit (missed due to illness). Phi Theta Kappa member (9th) and Bloomberg Finance Fundamentals (2025)."
+      body: "Submitted poetry to Scholastic Art & Writing Awards; selected for Uplift writing exhibit (missed due to illness). Phi Theta Kappa member (9th) and Bloomberg Finance Fundamentals (2025)."
     }
   ],
 
@@ -145,7 +296,7 @@ const SITE_DATA = {
     {
       title: "Young Engineers E² — Lead Teacher",
       meta: "9th Grade · 10 hrs/week",
-      summary: "Taught ages 5-10 gear ratios, structures, pulleys, levers, and introductory block coding through hands-on builds."
+      summary: "Taught ages 5–10 gear ratios, structures, pulleys, levers, and introductory block coding through hands-on builds."
     },
     {
       title: "Robotics Club Youth Outreach",
@@ -163,27 +314,39 @@ const SITE_DATA = {
     {
       title: "Rice ELITE Tech Camp",
       meta: "July 2025 · 43 Hours",
-      summary: "Worked on computational modeling, data science, and engineering prototyping."
+      summary: "Computational modeling, data science, and engineering prototyping."
     },
     {
       title: "Mark Cuban Foundation AI Bootcamp",
       meta: "2024 · 36 Hours",
-      summary: "Covered LLMs, computer vision, recommender systems, and AI bias."
+      summary: "LLMs, computer vision, recommender systems, and AI bias."
     }
   ],
 
+  honorsStats: [
+    { big: "12", label: "Honors & Milestones" },
+    { big: "2×", label: "TXSEF State Podiums" },
+    { big: "1", label: "Patent Pending" },
+    { big: "1", label: "Global Pi Feature" }
+  ],
+
   honors: [
-    "2026 — 1st Place (11th & 12th Grade Science Fair), Uplift North Hills (Slabsitter)",
-    "2026 — DRSEF Beal Bank 4th Prize, Microbiology (Chitosan - Essential Oil Implant Coating)",
-    "2026 — Patent Pending, DiscoverSTEM (Itchy Casts, co-inventor)",
-    "2026 — AP Scholar Award, College Board",
-    "2025 — DRSEF Honorable Mention & Terracon Engineering Excellence Award (CHIMERA)",
-    "2025 — ISNA Science Jummah Science Fair, 2nd Place",
-    "2025 — Bloomberg Finance Fundamentals Certification",
-    "2024 — TXSEF 1st Place & $500 ExxonMobil Award, Robotics & Intelligent Machines (AssistBot)",
-    "2024 — DRSEF Beal Bank 1st Place & Texas Instruments Best Engineering Project (AssistBot)",
-    "2024 — Raspberry Pi Foundation Feature, Coolest Projects (AssistBot)",
-    "2024 — ISNA Science Jummah Science Fair, 1st Place",
-    "2023 — TXSEF 3rd Place & DRSEF Beal Bank 2nd Place, Robotics & Intelligent Machines (CopBot)"
+    { year: "2026", title: "1st Place (11th & 12th Grade Science Fair)", detail: "Uplift North Hills — Slabsitter" },
+    { year: "2026", title: "DRSEF Beal Bank 4th Prize, Microbiology", detail: "Chitosan–Essential Oil Implant Coating" },
+    { year: "2026", title: "Patent Pending (Co-Inventor)", detail: "DiscoverSTEM — Itchy Casts" },
+    { year: "2026", title: "AP Scholar Award", detail: "College Board" },
+    { year: "2025", title: "DRSEF Honorable Mention & Terracon Award", detail: "Engineering Excellence — CHIMERA" },
+    { year: "2025", title: "ISNA Science Jummah Science Fair", detail: "2nd Place" },
+    { year: "2025", title: "Bloomberg Finance Fundamentals", detail: "Certification" },
+    { year: "2024", title: "TXSEF 1st Place & $500 ExxonMobil Award", detail: "Robotics & Intelligent Machines — AssistBot" },
+    { year: "2024", title: "DRSEF Beal Bank 1st Place & TI Best Engineering", detail: "AssistBot" },
+    {
+      year: "2024",
+      title: "Raspberry Pi Foundation Feature",
+      detail: "Coolest Projects — AssistBot",
+      link: { label: "Read article", url: "https://www.raspberrypi.com/news/do-you-know-a-young-person-who-could-enter-this-years-coolest-projects/" }
+    },
+    { year: "2024", title: "ISNA Science Jummah Science Fair", detail: "1st Place" },
+    { year: "2023", title: "TXSEF 3rd Place & DRSEF Beal Bank 2nd Place", detail: "Robotics & Intelligent Machines — CopBot" }
   ]
 };
