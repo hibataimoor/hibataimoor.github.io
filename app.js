@@ -88,9 +88,20 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + click-to-open modal)
+// 4. Projects (compact card + category filter + click-to-open modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
+
+function classifyProject(p) {
+  const text = `${p.title} ${p.meta} ${p.short} ${p.summary}`.toLowerCase();
+  if (text.includes("chitosan") || text.includes("biomedical") || text.includes("microbiology")) {
+    return "Biotech";
+  }
+  if (text.includes("fidget") || text.includes("3d") || text.includes("fusion 360") || text.includes("petg")) {
+    return "Hardware & CAD";
+  }
+  return "Robotics & IoT";
+}
 
 function openProjectModal(p) {
   $("#modal-meta").textContent = p.meta;
@@ -123,18 +134,47 @@ modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
-SITE_DATA.projects.forEach((p) => {
+const projectsSec = $("#projects");
+const projectsGrid = $("#projects-grid");
+const filterBar = el("div", "filter-bar");
+const categories = ["All", "Robotics & IoT", "Hardware & CAD", "Biotech"];
+let activeFilter = "All";
+
+const projectCards = SITE_DATA.projects.map((p) => {
+  const cat = classifyProject(p);
   const card = el("button", "proj-card");
   card.type = "button";
+  card.dataset.category = cat;
   card.append(
-    el("p", "meta", p.meta),
+    el("p", "meta", `${p.meta} · ${cat}`),
     el("h3", "", p.title),
     el("p", "", p.short),
     el("span", "proj-open", "View details →")
   );
   card.addEventListener("click", () => openProjectModal(p));
-  $("#projects-grid").append(card);
+  projectsGrid.append(card);
+  return { card, cat };
 });
+
+function applyProjectFilter(cat) {
+  activeFilter = cat;
+  filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.cat === cat));
+  });
+  projectCards.forEach(({ card, cat: itemCat }) => {
+    card.hidden = cat !== "All" && itemCat !== cat;
+  });
+}
+
+categories.forEach((cat) => {
+  const btn = el("button", "filter-btn", cat);
+  btn.type = "button";
+  btn.dataset.cat = cat;
+  btn.setAttribute("aria-pressed", String(cat === activeFilter));
+  btn.addEventListener("click", () => applyProjectFilter(cat));
+  filterBar.append(btn);
+});
+projectsSec.insertBefore(filterBar, projectsGrid);
 
 // 5. Patent & Book (expandable drawers)
 SITE_DATA.patentBook.forEach((item) => {
@@ -194,3 +234,23 @@ SITE_DATA.honors.forEach((h, i) => {
   row.append(el("span", "honor-idx", num), el("span", "honor-year", h.year), textWrap);
   $("#honors-list").append(row);
 });
+
+// Active nav highlight while scrolling
+const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+const sections = navLinks
+  .map((a) => document.querySelector(a.getAttribute("href")))
+  .filter(Boolean);
+
+if (sections.length && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
+      });
+    },
+    { rootMargin: "-25% 0px -65% 0px" }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+}
