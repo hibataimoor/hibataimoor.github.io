@@ -88,7 +88,7 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + centered smooth modal)
+// 4. Projects (compact card + click-to-open modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
 
@@ -115,24 +115,12 @@ function openProjectModal(p) {
     links.append(a);
   });
 
-  if (typeof modal.showModal === "function") {
-    if (!modal.open) modal.showModal();
-  } else {
-    modal.setAttribute("open", "");
-  }
+  modal.showModal();
 }
 
-function closeProjectModal() {
-  if (typeof modal.close === "function" && modal.open) {
-    modal.close();
-  } else {
-    modal.removeAttribute("open");
-  }
-}
-
-closeBtn.addEventListener("click", closeProjectModal);
+closeBtn.addEventListener("click", () => modal.close());
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) closeProjectModal();
+  if (e.target === modal) modal.close();
 });
 
 SITE_DATA.projects.forEach((p) => {
@@ -206,23 +194,3 @@ SITE_DATA.honors.forEach((h, i) => {
   row.append(el("span", "honor-idx", num), el("span", "honor-year", h.year), textWrap);
   $("#honors-list").append(row);
 });
-
-// Active nav highlight while scrolling
-const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
-const sections = navLinks
-  .map((a) => document.querySelector(a.getAttribute("href")))
-  .filter(Boolean);
-
-if (sections.length && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = `#${entry.target.id}`;
-        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === id));
-      });
-    },
-    { rootMargin: "-25% 0px -65% 0px" }
-  );
-  sections.forEach((sec) => observer.observe(sec));
-}
