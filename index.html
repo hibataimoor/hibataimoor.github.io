@@ -13,9 +13,9 @@
 <body>
   <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <form id="login-form" class="gate-box">
-      <p class="eyebrow">Restricted Archive</p>
+      <p class="eyebrow">Restricted Information</p>
       <h1 id="gate-title">Sign In</h1>
-      <p class="gate-note">Client-side check only; do not use sensitive credentials.</p>
+      <p class="gate-note">Do not use sensitive credentials.</p>
       <label for="username">Username</label>
       <input id="username" name="username" type="text" autocomplete="username" required>
       <label for="password">Password</label>
@@ -46,7 +46,7 @@
       <section class="hero">
         <p class="eyebrow">Irving, TX · Grade 11 · Uplift North Hills</p>
         <h1>Hiba Taimoor</h1>
-        <p class="lead">Robotics, mechatronics, and engineering builds—focused on how systems behave and how problems get solved along the way.</p>
+        <p class="lead">Robotics, mechatronics, and engineering builds, focusing on how systems behave and how problems get solved along the way.</p>
       </section>
 
       <section id="general" class="sec">
@@ -65,7 +65,10 @@
       </section>
 
       <section id="projects" class="sec">
-        <h2>4. Projects</h2>
+        <div class="sec-head">
+          <h2>4. Projects</h2>
+          <span class="hint">Click any card for full specs</span>
+        </div>
         <div id="projects-grid" class="grid two"></div>
       </section>
 
@@ -75,31 +78,49 @@
       </section>
 
       <section id="clubs" class="sec">
-        <h2>6. Clubs</h2>
-        <div id="clubs-grid" class="grid two"></div>
+        <div class="sec-head">
+          <h2>6. Clubs</h2>
+          <span class="hint">Expand for details</span>
+        </div>
+        <div id="clubs-list" class="stack"></div>
       </section>
 
       <section id="teaching" class="sec">
         <h2>7. Volunteering &amp; Teaching</h2>
-        <div id="teaching-grid" class="grid two"></div>
+        <div id="teaching-list" class="timeline-list"></div>
       </section>
 
       <section id="programs" class="sec">
         <h2>8. Summer Programs &amp; Camps</h2>
-        <div id="programs-grid" class="grid two"></div>
+        <div id="programs-grid" class="grid three"></div>
       </section>
 
       <section id="honors" class="sec">
         <h2>9. Honors &amp; Distinctions</h2>
-        <div id="honors-list" class="panel"></div>
+        <div id="honors-stats" class="stat-strip"></div>
+        <div id="honors-list" class="honor-grid"></div>
       </section>
     </main>
 
     <footer class="foot">
       <span>Hiba Taimoor · Irving, TX</span>
-      <span>[ADD email / GitHub / links]</span>
+      <span>Contact Me: hiba.glory@gmail.com</span>
     </footer>
   </div>
+
+  <!-- Detail Modal for Projects -->
+  <dialog id="detail-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal-top">
+      <div>
+        <p id="modal-meta" class="meta"></p>
+        <h3 id="modal-title"></h3>
+      </div>
+      <button type="button" id="modal-close" class="btn-ghost" aria-label="Close details">Close</button>
+    </div>
+    <p id="modal-summary" class="modal-lead"></p>
+    <div id="modal-specs" class="modal-specs"></div>
+    <div id="modal-links" class="modal-links"></div>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
