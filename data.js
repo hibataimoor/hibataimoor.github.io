@@ -97,7 +97,7 @@ const SITE_DATA = {
     },
     {
       title: "11th Grade — Uplift North Hills (Current)",
-      meta: "UW GPA 4.0 · W GPA ~4.28 · IB Diploma Year 1",
+      meta: "UW GPA 3.99 · W GPA ~4.28 · IB Diploma Year 1",
       groups: [
         {
           heading: "Current Coursework",
@@ -171,8 +171,8 @@ const SITE_DATA = {
     {
       title: "Slabsitter",
       meta: "11th Grade · Active",
-      short: "Closed-loop IoT soil-moisture system stabilizing North Texas clay around house foundations.",
-      summary: "Low-cost (<$150 BOM) autonomous irrigation and monitoring system built to keep North Texas shrink-swell clay in a steady 20%–35% moisture zone.",
+      short: "Closed-loop IoT soil-moisture and temperature system stabilizing North Texas clay around house foundations.",
+      summary: "Low-cost (<$150 BOM) autonomous irrigation and monitoring system built to keep North Texas shrink-swell clay in a steady 20%–35% moisture zone and prevent expansion and home foundation tilt.",
       specs: [
         { k: "Hardware", v: "915 MHz WH51 probe, GW1100 gateway, dry-contact relay, 12V solenoid valve, 25 PSI drip array, custom PETG enclosure" },
         { k: "Software", v: "Make.com, Google Sheets, Vercel homeowner portal with >40% rain-forecast holds and corner-to-corner tilt tracking" },
@@ -184,7 +184,7 @@ const SITE_DATA = {
       title: "Unnamed Autonomous Robot",
       meta: "11th Grade · Active",
       short: "General-purpose autonomous robot designed from scratch for adaptable real-world tasks.",
-      summary: "A modular autonomous platform aimed at small businesses that can be repurposed across security, food service, and shelving.",
+      summary: "A modular autonomous platform aimed at small businesses that can be easily repurposed according to the business across security, food service, and shelving.",
       specs: [
         { k: "Target Tasks", v: "Security, food service, and shelving" },
         { k: "Documentation", v: "Tracked on GitHub and Docs" },
@@ -194,8 +194,8 @@ const SITE_DATA = {
     {
       title: "Sensory Fidget Ring",
       meta: "10th Grade · MYP Personal Project",
-      short: "Quiet, print-in-place mechanical fidget ring designed in Fusion 360.",
-      summary: "Built to provide discreet tactile feedback for autism and neurodivergence support without the noise of typical fidget toys.",
+      short: "A quiet print-in-place mechanical fidget ring designed in Fusion 360.",
+      summary: "Built to provide discreet tactile feedback for autism and neurodivergence support without the noise of typical fidget toys. Learned 3D modelling and design as a result. Selected to present my project at the Uplift Education Personal Project Exhibition.",
       specs: [
         { k: "CAD", v: "Fusion 360 (self-taught)" },
         { k: "Design", v: "0.2 mm clearance print-in-place gap with 20 rounded ridges" },
@@ -204,9 +204,9 @@ const SITE_DATA = {
     },
     {
       title: "Chitosan Implant Coating",
-      meta: "10th Grade · Group Biomedical",
+      meta: "10th Grade · Science Fair",
       short: "Natural antibacterial dip-coating for orthopedic steel and titanium implants.",
-      summary: "Group research testing chitosan blended with clove, oregano, and cinnamon essential oils to prevent biofilm infections without traditional antibiotics.",
+      summary: "Group of 2 research testing chitosan blended with clove, oregano, and cinnamon essential oils to prevent biofilm infections without ineffective traditional antibiotics.",
       specs: [
         { k: "Substrates", v: "Stainless steel and titanium (dip-coated)" },
         { k: "Validation", v: "0.5 McFarland turbidity ZOI assays vs. S. epidermidis & E. coli; verified via SEM" },
@@ -235,7 +235,7 @@ const SITE_DATA = {
         { k: "Result", v: "TXSEF 1st Place ($500 ExxonMobil), DRSEF 1st Place, TI Best Engineering, Raspberry Pi Feature" }
       ],
       links: [
-        { label: "Read Raspberry Pi Feature", url: "https://www.raspberrypi.com/news/do-you-know-a-young-person-who-could-enter-this-years-coolest-projects/" }
+        { label: "Read the Raspberry Pi Foundation Feature!", url: "https://www.raspberrypi.com/news/do-you-know-a-young-person-who-could-enter-this-years-coolest-projects/" }
       ]
     },
     {
