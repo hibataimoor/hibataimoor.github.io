@@ -88,7 +88,7 @@ SITE_DATA.academics.forEach((block) => {
   $("#academics-wrap").append(box);
 });
 
-// 4. Projects (compact card + native modal)
+// 4. Projects (compact card + centered smooth modal)
 const modal = $("#detail-modal");
 const closeBtn = $("#modal-close");
 
@@ -116,7 +116,7 @@ function openProjectModal(p) {
   });
 
   if (typeof modal.showModal === "function") {
-    modal.showModal();
+    if (!modal.open) modal.showModal();
   } else {
     modal.setAttribute("open", "");
   }
