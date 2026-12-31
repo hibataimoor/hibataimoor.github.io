@@ -28,7 +28,7 @@ const SITE_DATA = {
 
   history: [
     {
-      period: "10th - 12th Grade",
+      period: "10th - Present",
       school: "Uplift North Hills",
       detail: "School officially states Do Not Rank (DNR). Internal estimate is 15/126, calculated using weighted GPA and subject to change every semester."
     },
@@ -108,7 +108,7 @@ const SITE_DATA = {
             "IB Math AA SL",
             "IB Physics SL",
             "Theory of Knowledge (TOK)",
-            "Spanish II (elective)"
+            "Spanish II"
           ]
         },
         {
@@ -150,7 +150,7 @@ const SITE_DATA = {
         { num: "1530", lbl: "Final SAT (Dec 2026)" },
         { num: "740", lbl: "Reading & Writing" },
         { num: "790", lbl: "Math" },
-        { num: "Mar 2027", lbl: "ACT (School Req)" }
+        { num: "Mar 2027", lbl: "ACT (School Requirement)" }
       ],
       groups: [
         {
